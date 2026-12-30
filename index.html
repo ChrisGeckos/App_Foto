@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Foto gechi</title>
-<meta name="claude:search" content="App web in italiano per fotografare gechi con la fotocamera del telefono e salvare ogni foto con un nome scelto, preceduto da un prefisso che resta memorizzato. Partendo da un foglio bianco porta lo sfondo a bianco o nero, corregge i colori, centra il geco in formato 4:3 e può aggiungere il logo ChrisGeckos in filigrana. Ha un aspetto verde bosco con pulsanti lime. Si usa in orizzontale, con i pulsanti di lato e nome e salvataggio in basso. Si ritocca il ritaglio con il dito, si regolano luce e saturazione dell'animale e si può tarare una box fotografica vuota. Un cerchio guida aiuta a posizionare l'animale. Scatto Pro con comandi manuali e raffica. Fotocamera con nome file, sfondo bianco o nero per foto di animali.">
+<meta name="claude:search" content="App web in italiano per fotografare gechi con la fotocamera del telefono e salvare ogni foto con un nome scelto, preceduto da un prefisso che resta memorizzato. Partendo da un foglio bianco porta lo sfondo a bianco o nero, corregge i colori, centra il geco in formato 4:3 e può aggiungere il logo ChrisGeckos in filigrana. Ha un aspetto verde bosco con pulsanti lime. Si usa in orizzontale, con i pulsanti di lato e nome e salvataggio in basso. La foto si apre a tutto schermo con zoom e confronto con l'originale; la fotocamera ha un autoscatto di 2 secondi. Si ritocca il ritaglio con il dito, si regolano luce e saturazione dell'animale e si può tarare una box fotografica vuota. Un cerchio guida aiuta a posizionare l'animale. Scatto Pro con comandi manuali e raffica. Fotocamera con nome file, sfondo bianco o nero per foto di animali.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e4a27"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
@@ -28,7 +28,7 @@ html,body{height:100%}
 h1{font-size:30px;padding:12px 16px 10px}
 .stage{position:relative;margin-inline:16px;height:min(38vh,420px);min-height:230px}
 .finder{position:absolute;inset:0;border-radius:16px;background:var(--pan);overflow:hidden}
-.finder svg,.finder img{position:absolute;inset:0;width:100%;height:100%}.finder img{object-fit:contain;background:#062212}
+.finder svg,.finder img,.finder canvas{position:absolute;inset:0;width:100%;height:100%}.finder [hidden]{display:none}#cmp,#cmpT{pointer-events:none}#cmpT{position:absolute;top:8px;left:8px;background:#0a361ce6;color:var(--ink);padding:4px 12px;border-radius:9px;font-size:14px;font-weight:700}#prev{cursor:zoom-in;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#prev:focus-visible{outline-offset:-4px}.finder img,.finder canvas{object-fit:contain;background:#062212}
 .side{padding:10px 16px 14px;display:grid;gap:8px}.sel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:6px}
 .mode,.hd,.two{display:grid;gap:2px;padding:3px;border-radius:11px;background:var(--pan)}.mode{grid-template-columns:repeat(3,auto)}.hd{grid-template-columns:1fr 42px}.two{grid-template-columns:1fr 1fr}
 .sel button,.opt button,.opt .btn{min-height:38px;padding:4px 6px;font-size:14px;border-radius:9px;background:none;color:var(--dark)}
@@ -47,11 +47,13 @@ h1{font-size:30px;padding:12px 16px 10px}
 .bar{flex:1;background:var(--bg);color:var(--ink);padding:14px 16px 24px;display:flex;flex-direction:column;gap:10px}
 .info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;line-height:1.35}#msg{flex:1 1 200px}#fname{font-weight:700;overflow-wrap:anywhere}#nonum{min-height:36px;padding:4px 10px;font-size:14px}
 .file{display:flex;align-items:flex-end;gap:8px}.file label{display:block;font-weight:700;margin-bottom:4px}.pre{flex:0 0 88px}.pre input{padding-inline:10px}.cod{flex:1}.file .main{flex:none;width:64px;height:52px;padding:0}
+.ic{width:21px;height:21px;flex:none}.fix button{gap:8px;padding:6px 10px}.shoot button,.shoot .btn{gap:3px 6px}.shoot .big .ic{width:28px;height:28px}.shoot #pro,.shoot .btn:not(.big){flex-direction:column;font-size:13px;padding:4px}
 @media(orientation:landscape){
+.shoot .big{flex-direction:column}.shoot .big .ic{width:34px;height:34px}.shoot #pro,.shoot .btn:not(.big){flex-direction:row;font-size:14px}.stage:not(.open) .fixb button{justify-content:flex-start}
 #app{height:100%;min-height:270px;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) clamp(196px,27vw,290px)}
 h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .stage{height:auto;min-height:0;margin:10px 0 10px max(12px,env(safe-area-inset-left))}
-#full{padding:0 4px;min-height:36px}.opt{width:min(440px,calc(100% - 16px));grid-template-columns:1fr 1fr;align-items:center}.opt p{grid-column:1/-1}.stage.open .finder img{object-position:right}.fixb{flex-direction:row}.stage:not(.open) .fixb{flex-direction:column}.stage:not(.open) .fixb button{width:124px}.side{grid-area:1/2/3/3;padding:10px max(12px,env(safe-area-inset-right)) 10px 10px;gap:6px;grid-template-rows:auto minmax(0,1fr) auto;overflow:auto}.sel{grid-template-columns:1fr}
+#full{padding:0 4px;min-height:36px}.opt{width:min(440px,calc(100% - 16px));grid-template-columns:1fr 1fr;align-items:center}.opt p{grid-column:1/-1}.stage.open .finder img,.stage.open .finder canvas{object-position:right}.fixb{flex-direction:row}.stage:not(.open) .fixb{flex-direction:column}.stage:not(.open) .fixb button{width:124px}.side{grid-area:1/2/3/3;padding:10px max(12px,env(safe-area-inset-right)) 10px 10px;gap:6px;grid-template-rows:auto minmax(0,1fr) auto;overflow:auto}.sel{grid-template-columns:1fr}
 .shoot{grid-template:minmax(48px,1fr) 44px/1fr 1fr;max-height:240px}.shoot>:first-child{grid-column:1/-1}.shoot>div{display:grid}.shoot .btn,.shoot button{min-height:44px}.shoot .big{font-size:20px}
 .bar{grid-area:2/1;padding:6px 12px max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:4px}
 .info{font-size:14px;min-height:22px}#nonum{min-height:30px}
@@ -72,26 +74,27 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <path d="M150 182c18 44 76 52 134 48 48-2 74-10 104-26 8 15 26 25 50 23 34-3 60-22 62-42-40 26-80 22-112 10-70 28-170 26-238-13z" fill="#f7bf45"/>
 <g fill="#2a1b33"><circle cx="200" cy="164" r="9"/><circle cx="228" cy="192" r="10"/><circle cx="246" cy="156" r="8"/><circle cx="272" cy="178" r="11"/><circle cx="296" cy="152" r="8"/><circle cx="304" cy="204" r="9"/><circle cx="330" cy="176" r="10"/><circle cx="260" cy="212" r="7"/><circle cx="196" cy="202" r="7"/><circle cx="358" cy="196" r="7"/><circle cx="356" cy="160" r="6"/><circle cx="416" cy="168" r="6"/><circle cx="412" cy="194" r="6"/><circle cx="432" cy="182" r="5"/><ellipse cx="453" cy="150" rx="13" ry="8"/><ellipse cx="453" cy="213" rx="13" ry="8"/><circle cx="491" cy="174" r="2.5"/><circle cx="491" cy="188" r="2.5"/></g>
 <g fill="#fff"><circle cx="457" cy="148" r="3"/><circle cx="457" cy="211" r="3"/></g></g></svg>
-<img id="prev" alt="Foto da salvare" hidden>
+<img id="prev" alt="Foto da salvare: tocca per ingrandire, tieni premuto per vedere l'originale" role="button" tabindex="0" draggable="false" hidden><canvas id="cmp" hidden></canvas><span id="cmpT" hidden>Originale</span>
 </div>
 <div class="fix" id="fix" hidden>
 <div class="adj" id="adj" hidden><div><label for="aL">Luce <b id="aLv">0</b></label><input type="range" id="aL" min="-50" max="50" step="2" value="0"></div>
 <div><label for="aS">Saturazione <b id="aSv">0</b></label><input type="range" id="aS" min="-50" max="50" step="2" value="0"></div></div>
-<div class="fixb"><button type="button" id="edB">Ritocca</button><button type="button" id="adB" aria-expanded="false" aria-controls="adj">Luce e colore</button><button type="button" id="aZ" hidden>Azzera</button></div></div>
+<div class="fixb"><button type="button" id="edB"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-4 1.500-8 5.500-9.500 9l1.800 1.700C16 13 19 8.500 20 4z"/><path d="M9.500 14.500c-2.500-.3-3.500 1.500-3.500 3 0 1.200-.8 2-2 2.300 3 .9 7.200.2 7.200-3.600"/></svg>Ritocca</button><button type="button" id="adB" aria-expanded="false" aria-controls="adj" aria-label="Luce e colore"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.300M12 18.700V21M3 12h2.300M18.700 12H21M5.600 5.600l1.700 1.700M16.700 16.700l1.700 1.700M18.400 5.600l-1.700 1.700M7.300 16.700l-1.700 1.700"/></svg>Luce</button><button type="button" id="aZ" hidden>Azzera</button><button type="button" id="zoB"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M10.500 8v5M8 10.500h5"/></svg>Ingrandisci</button></div></div>
 <div class="opt" id="wOpt" hidden>
 <div class="two" role="group" aria-label="Posizione del logo"><button type="button" id="wB">Dietro</button><button type="button" id="wC">In basso</button></div>
 <div><label for="wA">Intensità <b id="wAv"></b></label><input type="range" id="wA" min="5" max="100" step="5"></div>
 <div><input class="vh" id="wF" type="file" accept="image/*"><label class="btn" for="wF" id="wFl">Usa un altro logo</label></div>
 <label class="tick" for="date"><input type="checkbox" id="date">Data nel nome</label>
 <button type="button" id="boxT" aria-pressed="false" hidden>Box tarata: no</button><button type="button" id="boxN">Tara la box vuota</button>
-<p>Con la foto originale il logo va sempre in basso.</p></div></div>
+<p>Con la foto originale il logo va sempre in basso.</p>
+<p id="ver">V. 30/12/26 01/07</p></div></div>
 <div class="side">
 <div class="sel"><div class="mode" role="group" aria-label="Stile della foto"><button type="button" id="mW" aria-pressed="true" title="Sfondo bianco">Bianco</button><button type="button" id="mN" aria-pressed="false" title="Sfondo nero">Nero</button><button type="button" id="mO" aria-pressed="false">Originale</button></div>
 <div class="hd"><button type="button" id="wOn" aria-pressed="true">Logo: sì</button><button type="button" id="wSet" aria-expanded="false" aria-controls="wOpt" aria-label="Regola logo e data" title="Regola logo e data"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div>
 <div class="shoot">
-<div><button class="btn big" id="camL" type="button">Scatta foto</button></div>
-<div><button id="pro" type="button">Pro</button></div>
-<div><input class="vh" id="gal" type="file" accept="image/*" multiple><label class="btn" for="gal">Galleria</label></div>
+<div><button class="btn big" id="camL" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7.5h3.2L9 5h6l1.800 2.500H20a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8.500a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="3.600"/></svg><span id="camT">Scatta foto</span></button></div>
+<div><button id="pro" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 3.500l3.600 6.300M20.500 11.500h-7.200M16.500 19.200l-3.700-6.200M12 20.500l-3.600-6.300M3.500 12.500h7.200M7.500 4.800l3.700 6.200"/></svg>Pro</button></div>
+<div><input class="vh" id="gal" type="file" accept="image/*" multiple><label class="btn" for="gal"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5" width="17" height="14" rx="2"/><circle cx="8.500" cy="9.800" r="1.600"/><path d="M4 17l5-4.500 3.500 3 3-2.700 5 4.200"/></svg>Galleria</label></div>
 </div>
 <button id="full" type="button"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span id="fullT">Schermo intero</span></button>
 </div>
@@ -119,10 +122,10 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 .deck{max-width:none;margin:0;padding:10px max(12px,env(safe-area-inset-right)) 10px 12px;gap:8px;align-content:space-between;overflow:auto}
 #chips button{padding:4px 12px}.tools{gap:6px}.tools>*{flex:1 1 70px;padding:6px;min-height:42px!important;font-size:14px!important}.dial input{height:38px}.dial button{min-height:40px;padding:6px 12px}#pdlg #snap{width:66px;height:66px}}
 </style>
-<dialog id="pdlg" aria-label="Fotocamera Pro"><div class="view"><video id="vid" playsinline muted autoplay></video><div class="grid" id="grid" hidden></div><div class="guide"></div><p id="pmsg" role="status"></p></div>
+<dialog id="pdlg" aria-label="Fotocamera Pro"><div class="view"><video id="vid" playsinline muted autoplay></video><div class="grid" id="grid" hidden></div><div class="guide"></div><span id="count" hidden></span><p id="pmsg" role="status"></p></div>
 <div class="deck"><div id="chips"></div>
 <div class="dial" id="dial" hidden><input id="slide" type="range" min="0" max="1000" aria-label="Valore"><button id="auto" type="button">Auto</button></div>
-<div class="tools"><select id="lens" aria-label="Obiettivo" hidden></select><button id="torch" type="button" aria-pressed="false" hidden>Luce</button><button id="gridb" type="button" aria-pressed="false">Griglia</button><button id="burst" type="button" aria-pressed="true">Raffica</button></div>
+<div class="tools"><select id="lens" aria-label="Obiettivo" hidden></select><button id="torch" type="button" aria-pressed="false" hidden>Luce</button><button id="gridb" type="button" aria-pressed="false">Griglia</button><button id="timer" type="button" aria-pressed="false">Timer 2 s</button><button id="burst" type="button" aria-pressed="true">Raffica</button></div>
 <div class="phone"><input class="vh" id="cam" type="file" accept="image/*" capture="environment"><label class="btn" for="cam">Fotocamera del telefono</label></div>
 <div class="shut"><button id="pclose" type="button">Chiudi</button><button id="snap" type="button" aria-label="Scatta" disabled></button><span></span></div></div></dialog>
 <style>
@@ -134,6 +137,14 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 .et button{min-height:42px;padding:6px;font-size:15px;background:#1f6239;color:#f2f8ee}.et button[aria-pressed=true]{background:#f2f8ee;color:#16210a}.et #eOk{background:var(--act);color:var(--onact)}
 @media(orientation:landscape){#edlg[open]{grid-template:minmax(0,1fr)/minmax(0,1fr) clamp(210px,28vw,300px)}.et{padding:10px max(12px,env(safe-area-inset-right)) 10px 12px;overflow:auto}}
 </style>
+<style>
+#vdlg{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#062212;color:#f2f8ee;overflow:hidden}
+#vcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#vdlg button{position:absolute;top:max(10px,env(safe-area-inset-top));background:#0a361ce6;color:#f2f8ee;border:1px solid #4d8462;min-height:46px;font-size:15px;user-select:none;-webkit-user-select:none;touch-action:none}
+#vX{right:max(10px,env(safe-area-inset-right))}#vO{left:max(10px,env(safe-area-inset-left))}#vdlg #vO.on{background:var(--act);color:var(--onact)}
+#count{position:absolute;inset:0;margin:auto;width:120px;height:120px;border-radius:50%;display:grid;place-items:center;font-size:72px;font-weight:700;line-height:1;background:#062212cc;color:var(--act);pointer-events:none}#count[hidden]{display:none}
+</style>
+<dialog id="vdlg" aria-label="Foto ingrandita"><canvas id="vcv"></canvas><button type="button" id="vO">Tieni premuto: originale</button><button type="button" id="vX">Chiudi</button></dialog>
 <dialog id="edlg" aria-label="Ritocca il ritaglio"><div class="ev"><canvas id="ecv"></canvas></div>
 <div class="et"><p class="w">Il rosa è sfondo. Un dito dipinge, due dita ingrandiscono.</p>
 <button type="button" id="eDel" aria-pressed="true">Togli</button><button type="button" id="eAdd" aria-pressed="false">Rimetti</button>
@@ -256,7 +267,7 @@ const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,ed
   if(ref<115)n.push('Foto scura: aggiungi luce.');if(cnt&&hot/cnt>.04)n.push('Alcune zone del geco sono bruciate: riduci la luce.');
   const sz=700,sv=525,sd=px(out,sz,sv),mq=px(mk,sz,sv),fv=lap(sd,sz,sv,(x,y)=>mq[(y*sz+x)*4]>250);if(fv<SOFT)n.push('Foto poco nitida: forse conviene rifarla.');
   if(self.DBG)console.log('dbg',ex,ref|0,A0.share,boxed,fv,cut,S);
-  return{dark:dk,canvas:out,mask:cutm||am,at:cutm?[0,0,S,V]:[-ox*z,-oy*z,W*z,H*z],note:n.join(' ')}};
+  return{dark:dk,canvas:out,crop:[-ox*z,-oy*z,W*z,H*z],mask:cutm||am,at:cutm?[0,0,S,V]:[-ox*z,-oy*z,W*z,H*z],note:n.join(' ')}};
 const SOFT=60;
 
 /* archivio locale */
@@ -268,8 +279,8 @@ const unique=base=>{const has=n=>used.some(x=>x.toLowerCase()===n.toLowerCase())
 const typed=()=>$('code').value.trim()?clean($('pre').value.trim()+$('code').value.trim()):'';
 const baseNow=()=>{const c=typed();return c&&$('date').checked?`${c}_${today()}`:c};
 const nameNow=()=>{const c=baseNow();return c&&unique(c)};
-const refresh=()=>{$('fix').hidden=!(white&&base&&photo);if($('fix').hidden)$('adj').hidden=true;$('stage').classList.toggle('open',!$('adj').hidden);$('aZ').hidden=$('adj').hidden;if($('adj').hidden)$('adB').setAttribute('aria-expanded',false);const n=nameNow();$('fname').textContent=n;$('fname').hidden=!n||n===$('pre').value.trim()+$('code').value.trim();$('save').disabled=$('share').disabled=busy||work||!photo||!n;
-  $('nonum').hidden=!n||n===baseNow();$('share').hidden=inFrame||!navigator.canShare||!photo;$('prev').hidden=!photo;$('camL').textContent=photo?'Rifai la foto':'Scatta foto'};
+const refresh=()=>{$('fix').hidden=!photo;const can=!!(white&&base);$('edB').hidden=$('adB').hidden=!can;if(!photo||!can)$('adj').hidden=true;$('zoB').hidden=!$('adj').hidden;$('stage').classList.toggle('open',!$('adj').hidden);$('aZ').hidden=$('adj').hidden;if($('adj').hidden)$('adB').setAttribute('aria-expanded',false);const n=nameNow();$('fname').textContent=n;$('fname').hidden=!n||n===$('pre').value.trim()+$('code').value.trim();$('save').disabled=$('share').disabled=busy||work||!photo||!n;
+  $('nonum').hidden=!n||n===baseNow();$('share').hidden=inFrame||!navigator.canShare||!photo;$('prev').hidden=!photo;$('camT').textContent=photo?'Rifai la foto':'Scatta foto'};
 const paint=()=>{if(pUrl)URL.revokeObjectURL(pUrl);photo=done||orig;pUrl=photo?URL.createObjectURL(photo):'';if(photo)$('prev').src=pUrl;refresh()};
 const develop=async()=>{const me=++job;stampId++;done=base=null;note='';paint();if(!orig){work=false;refresh();return}
   work=true;refresh();if(white){say(dark?'Preparo lo sfondo nero…':'Preparo lo sfondo bianco…');await new Promise(r=>setTimeout(r,40));
@@ -323,6 +334,31 @@ const redo=async()=>{if(!cur?.im||!white||busy)return;const me=++job;qid++;qMore
 for(const[i,k]of[['aL','lum'],['aS','sat']]){$(i).oninput=()=>{adj[k]=+$(i).value;adjUi();if(!work)quick()};$(i).onchange=()=>{adj[k]=+$(i).value;redo()}}
 $('aZ').onclick=()=>{adj={lum:0,sat:0};adjUi();redo()};
 $('adB').onclick=()=>{const h=$('adj').hidden=!$('adj').hidden;$('adB').setAttribute('aria-expanded',!h);refresh()};
+
+/* foto a tutto schermo e confronto con l'originale, nella stessa inquadratura */
+const canCmp=()=>!!(white&&base?.crop&&cur?.im);
+const drawOrig=(x,w)=>{const k=w/base.canvas.width;x.fillStyle='#062212';x.fillRect(0,0,w,base.canvas.height*k);x.imageSmoothingQuality='high';x.save();x.beginPath();x.rect(0,0,w,base.canvas.height*k);x.clip();x.drawImage(cur.im,...base.crop.map(v=>v*k));x.restore()};
+const peek=on=>{on=on&&canCmp();if(on){const c=$('cmp');c.width=1200;c.height=Math.round(1200*base.canvas.height/base.canvas.width);drawOrig(c.getContext('2d'),1200)}$('cmp').hidden=$('cmpT').hidden=!on;return on};
+const vw={p:new Map,orig:false};
+const vDraw=()=>{const c=$('vcv'),x=c.getContext('2d'),q=vw.q;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.setTransform(vw.s*q,0,0,vw.s*q,vw.x*q,vw.y*q);x.imageSmoothingQuality='high';if(vw.orig&&canCmp())drawOrig(x,vw.w);else x.drawImage(vw.im,0,0)};
+let vRaf=0;const vShow=()=>{if(!vRaf)vRaf=requestAnimationFrame(()=>{vRaf=0;if($('vdlg').open&&vw.im)vDraw()})};
+const vLim=()=>{const b=vw.b,w=vw.w*vw.s,h=vw.h*vw.s;vw.x=w<=b.width?(b.width-w)/2:Math.min(0,Math.max(b.width-w,vw.x));vw.y=h<=b.height?(b.height-h)/2:Math.min(0,Math.max(b.height-h,vw.y));vShow()};
+const vFit=()=>{const c=$('vcv'),b=vw.b=c.getBoundingClientRect();vw.q=Math.min(3,devicePixelRatio||1);c.width=b.width*vw.q;c.height=b.height*vw.q;vw.s=vw.fit=Math.min(b.width/vw.w,b.height/vw.h);vLim()};
+const vZoom=(k,p)=>{const o=vw.s,n=Math.max(vw.fit,Math.min(Math.max(2,vw.fit*8),o*k));vw.x=p[0]-(p[0]-vw.x)*n/o;vw.y=p[1]-(p[1]-vw.y)*n/o;vw.s=n;vLim()};
+const vOpen=async()=>{if(!photo||work||$('vdlg').open)return;vw.im=null;vw.p.clear();vw.orig=false;$('vO').hidden=!canCmp();$('vO').classList.remove('on');$('vdlg').showModal();try{const m=await createImageBitmap(photo);vw.im=m;vw.w=m.width;vw.h=m.height;vFit()}catch{$('vdlg').close();say('Non riesco ad aprire la foto.')}};
+$('vdlg').onclose=()=>{vw.im?.close?.();vw.im=null;vw.p.clear()};
+$('zoB').onclick=vOpen;$('vX').onclick=()=>$('vdlg').close();
+{let t=0,held=false;const i=$('prev'),off=()=>{clearTimeout(t);if(held)peek(false)};
+i.onpointerdown=e=>{if(e.button)return;held=false;t=setTimeout(()=>{if(!work)held=peek(true)},350)};i.onpointerup=()=>{const h=held;off();if(!h)return;setTimeout(()=>held=false,50)};i.onpointercancel=i.onpointerleave=()=>{off();held=false};
+i.onclick=()=>{if(!held)vOpen()};i.oncontextmenu=e=>e.preventDefault();i.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();vOpen()}};
+const o=$('vO'),set=v=>{vw.orig=v;o.classList.toggle('on',v);vShow()};o.onpointerdown=e=>{try{o.setPointerCapture(e.pointerId)}catch{}set(true)};o.onpointerup=o.onpointercancel=()=>set(false);o.oncontextmenu=e=>e.preventDefault();o.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();set(true)}};o.onkeyup=()=>set(false);o.onblur=()=>set(false);
+const c=$('vcv');let last=0,at=[0,0],moved=false;const pos=e=>[e.clientX-vw.b.left,e.clientY-vw.b.top];
+c.onpointerdown=e=>{if(!vw.im)return;try{c.setPointerCapture(e.pointerId)}catch{}vw.p.set(e.pointerId,pos(e));moved=vw.p.size>1};
+c.onpointermove=e=>{const a=vw.p.get(e.pointerId);if(!a||!vw.im)return;const n=pos(e);if(Math.hypot(n[0]-a[0],n[1]-a[1])>3)moved=true;if(vw.p.size===1){if(!moved)return;vw.x+=n[0]-a[0];vw.y+=n[1]-a[1];vLim()}
+  else{const q=[...vw.p.entries()].find(z=>z[0]!==e.pointerId)[1],A=[(a[0]+q[0])/2,(a[1]+q[1])/2],B=[(n[0]+q[0])/2,(n[1]+q[1])/2];vw.x+=B[0]-A[0];vw.y+=B[1]-A[1];vZoom(Math.hypot(n[0]-q[0],n[1]-q[1])/Math.max(1,Math.hypot(a[0]-q[0],a[1]-q[1])),B)}vw.p.set(e.pointerId,n)};
+c.onpointerup=e=>{if(!vw.p.delete(e.pointerId)||vw.p.size||moved||!vw.im)return;const n=pos(e),d=performance.now();if(d-last<320&&Math.hypot(n[0]-at[0],n[1]-at[1])<30){last=0;vZoom(vw.s>vw.fit*1.05?.001:Math.max(3,1/vw.fit),n)}else{last=d;at=n}};c.onpointercancel=e=>vw.p.delete(e.pointerId);
+c.addEventListener('wheel',e=>{e.preventDefault();if(vw.im)vZoom(e.deltaY<0?1.2:1/1.2,pos(e))},{passive:false})}
+addEventListener('resize',()=>{if($('vdlg').open&&vw.im)vFit()});
 
 /* ritocco con il dito */
 const ed={v:{s:1,x:0,y:0},p:new Map,undo:[],tool:-1};
@@ -429,7 +465,7 @@ const start=async id=>{stop();const me=opening;man={};tch=false;caps={};$('chips
     $('lens').hidden=d.length<2;$('lens').replaceChildren(...d.map((x,i)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=`Obiettivo ${i+1}`+(/front/i.test(x.label)?' (frontale)':/back|rear/i.test(x.label)?' (posteriore)':'');o.selected=x.deviceId===now;return o}))}
   catch(e){if(me!==opening)return;if(e.name==='NotAllowedError')noCam=true;const simple=$('pdlg').classList.contains('simple');pm(simple&&e.name==='NotAllowedError'?'Fotocamera con cerchio non disponibile: apri la pagina in Chrome e consenti la fotocamera, oppure usa “Fotocamera del telefono”.':e.name==='NotFoundError'?'Nessuna fotocamera trovata.':e.name==='NotReadableError'?"La fotocamera è occupata da un'altra app. Chiudila e riprova.":"Fotocamera Pro non disponibile qui. Apri questa pagina in Chrome, non nell'app Claude, e consenti l'uso della fotocamera.")}};
 let noCam=false;
-const openCam=simple=>{$('pdlg').classList.toggle('simple',simple);$('pdlg').classList.toggle('calib',calib);$('pdlg').setAttribute('aria-label',simple?'Fotocamera':'Fotocamera Pro');$('pdlg').showModal();if(navigator.mediaDevices?.getUserMedia)start();else{noCam=true;pm(simple?'Qui non posso mostrare il cerchio. Usa “Fotocamera del telefono”.':'Questo browser non permette la fotocamera Pro. Prova con Chrome.')}};
+const openCam=simple=>{$('pdlg').classList.toggle('simple',simple);$('pdlg').classList.toggle('calib',calib);$('pdlg').setAttribute('aria-label',simple?'Fotocamera':'Fotocamera Pro');$('pdlg').showModal();awake(true);if(navigator.mediaDevices?.getUserMedia)start();else{noCam=true;pm(simple?'Qui non posso mostrare il cerchio. Usa “Fotocamera del telefono”.':'Questo browser non permette la fotocamera Pro. Prova con Chrome.')}};
 $('pro').onclick=()=>{calib=false;openCam(false)};$('camL').onclick=()=>{calib=false;noCam?$('cam').click():openCam(true)};
 $('cam').addEventListener('click',stop);
 $('lens').onchange=e=>start(e.target.value);
@@ -437,9 +473,17 @@ $('torch').onclick=()=>{tch=!tch;$('torch').setAttribute('aria-pressed',tch);app
 $('gridb').onclick=()=>{$('grid').hidden=!$('grid').hidden;$('gridb').setAttribute('aria-pressed',!$('grid').hidden)};
 let burst=true;$('burst').onclick=()=>{burst=!burst;$('burst').setAttribute('aria-pressed',burst)};
 $('pclose').onclick=()=>$('pdlg').close();$('pdlg').onclose=stop;document.addEventListener('pointerdown',e=>{if(!$('wOpt').hidden&&!e.target.closest('#wOpt,#wSet'))$('wSet').click()});
-document.addEventListener('visibilitychange',()=>{if(!$('pdlg').open)return;if(document.hidden)stop();else start()});
+document.addEventListener('visibilitychange',()=>{if(!$('pdlg').open)return;if(document.hidden){noTick();stop()}else{start();awake(true)}});
 const frame=()=>{const v=$('vid'),c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);return new Promise(r=>c.toBlob(r,'image/jpeg',.95))};
-$('snap').onclick=async()=>{$('snap').disabled=true;pm('Scatto…');let b=null;
+/* autoscatto e schermo sempre acceso */
+let delay=ls('fg-timer')==='1',tick=0,lock=null;
+const timerUi=()=>$('timer').setAttribute('aria-pressed',delay);timerUi();
+$('timer').onclick=()=>{delay=!delay;ls('fg-timer',delay?'1':'0');timerUi();noTick()};
+const noTick=()=>{clearInterval(tick);tick=0;$('count').hidden=true;$('snap').setAttribute('aria-label','Scatta')};
+const awake=async on=>{try{if(!on){const l=lock;lock=null;await l?.release();return}if(!lock&&navigator.wakeLock){const l=await navigator.wakeLock.request('screen');if(!$('pdlg').open){l.release();return}lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}}catch{}};
+$('pdlg').addEventListener('close',()=>{noTick();awake(false)});
+$('snap').onclick=()=>{if(tick){noTick();return}if(!delay){shoot();return}let n=2;$('count').textContent=n;$('count').hidden=false;$('snap').setAttribute('aria-label','Annulla autoscatto');tick=setInterval(()=>{if(!track||!$('pdlg').open){noTick();return}if(--n)$('count').textContent=n;else{noTick();shoot()}},1000)};
+const shoot=async()=>{$('snap').disabled=true;pm('Scatto…');let b=null;
   try{if(window.ImageCapture){const ic=new ImageCapture(track);let o;try{const p=await ic.getPhotoCapabilities();if(p.imageWidth?.max&&p.imageHeight?.max){const f=Math.min(1,4096/p.imageWidth.max);o={imageWidth:Math.round(p.imageWidth.max*f),imageHeight:Math.round(p.imageHeight.max*f)}}}catch{}
     let top=-1;for(let i=0;i<(burst?3:1);i++){if(burst)pm(`Raffica: ${i+1} di 3, tieni fermo il telefono`);
       try{const q=await Promise.race([ic.takePhoto(o),new Promise((_,n)=>setTimeout(()=>n(Error('t')),12000))]);const v=burst?await sharp(q):0;if(v>top){top=v;b=q}}catch{break}if(!track)break}}}catch{}
