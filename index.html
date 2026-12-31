@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <title>Foto gechi</title>
 <meta name="claude:search" content="App web in italiano per fotografare gechi con la fotocamera del telefono e salvare ogni foto con un nome scelto, preceduto da un prefisso che resta memorizzato. Partendo da un foglio bianco porta lo sfondo a bianco o nero, corregge i colori, centra il geco in formato 4:3 e può aggiungere il logo ChrisGeckos in filigrana. Ha un aspetto verde bosco con pulsanti lime. Si usa in orizzontale, con i pulsanti di lato e nome e salvataggio in basso. La foto si apre a tutto schermo con zoom e confronto con l'originale; la fotocamera ha un autoscatto di 2 secondi. Si ritocca il ritaglio con il dito, si regolano luce e saturazione dell'animale e si può tarare una box fotografica vuota. Un cerchio guida aiuta a posizionare l'animale. Scatto Pro con comandi manuali e raffica. Fotocamera con nome file, sfondo bianco o nero per foto di animali.">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0e4a27"><link rel="icon" href="icona-192.png"><link rel="apple-touch-icon" href="icona-192.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&display=swap">
 <style>
 :root{--bg:#0a361c;--ink:#f2f8ee;--sun:#0e4a27;--dark:#f2f8ee;--pan:#1f6239;--soft:#1f6239;--line:#8fae98;--act:#c3dc3f;--onact:#16210a}
-*{box-sizing:border-box;min-width:0}
+*{box-sizing:border-box;min-width:0;touch-action:pan-x pan-y}input[type=range]{touch-action:pan-y}
 body{color-scheme:dark;margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2{line-height:1.05;margin:0}p{margin:0}[hidden]{display:none!important}
 button,.btn{font-family:inherit;font-weight:700;font-size:16px;line-height:1.2;min-height:48px;padding:12px 18px;border:0;border-radius:12px;background:var(--soft);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-align:center}
@@ -28,7 +28,7 @@ html,body{height:100%}
 h1{font-size:30px;padding:12px 16px 10px}
 .stage{position:relative;margin-inline:16px;height:min(38vh,420px);min-height:230px}
 .finder{position:absolute;inset:0;border-radius:16px;background:var(--pan);overflow:hidden}
-.finder svg,.finder img,.finder canvas{position:absolute;inset:0;width:100%;height:100%}.finder [hidden]{display:none}#cmp,#cmpT{pointer-events:none}#cmpT{position:absolute;top:8px;left:8px;background:#0a361ce6;color:var(--ink);padding:4px 12px;border-radius:9px;font-size:14px;font-weight:700}#prev{cursor:zoom-in;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#prev:focus-visible{outline-offset:-4px}.finder img,.finder canvas{object-fit:contain;background:#062212}
+.finder svg,.finder img,.finder canvas{position:absolute;inset:0;width:100%;height:100%}.finder [hidden]{display:none}#cmp,#cmpT{pointer-events:none}#cmpT{position:absolute;top:8px;left:8px;background:#0a361ce6;color:var(--ink);padding:4px 12px;border-radius:9px;font-size:14px;font-weight:700}#prev{cursor:zoom-in;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}#prev:focus-visible{outline-offset:-4px}.finder img,.finder canvas{object-fit:contain;background:#062212}
 .side{padding:10px 16px 14px;display:grid;gap:8px}.sel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,3fr);gap:6px}
 .mode,.hd,.two{display:grid;gap:2px;padding:3px;border-radius:11px;background:var(--pan)}.mode{grid-template-columns:repeat(3,auto)}.hd{grid-template-columns:1fr 42px}.two{grid-template-columns:1fr 1fr}
 .sel button,.opt button,.opt .btn{min-height:38px;padding:4px 6px;font-size:14px;border-radius:9px;background:none;color:var(--dark)}
@@ -87,7 +87,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <label class="tick" for="date"><input type="checkbox" id="date">Data nel nome</label>
 <button type="button" id="boxT" aria-pressed="false" hidden>Box tarata: no</button><button type="button" id="boxN">Tara la box vuota</button>
 <p>Con la foto originale il logo va sempre in basso.</p>
-<p id="ver">V. 30/12/26 01/07</p></div></div>
+<p id="ver">V. 31/12/26 15/03</p></div></div>
 <div class="side">
 <div class="sel"><div class="mode" role="group" aria-label="Stile della foto"><button type="button" id="mW" aria-pressed="true" title="Sfondo bianco">Bianco</button><button type="button" id="mN" aria-pressed="false" title="Sfondo nero">Nero</button><button type="button" id="mO" aria-pressed="false">Originale</button></div>
 <div class="hd"><button type="button" id="wOn" aria-pressed="true">Logo: sì</button><button type="button" id="wSet" aria-expanded="false" aria-controls="wOpt" aria-label="Regola logo e data" title="Regola logo e data"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div>
@@ -105,7 +105,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <style>
 #pdlg{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#062212;color:#f2f8ee}
 #pdlg[open]{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.view{position:relative;overflow:hidden}.view video{width:100%;height:100%;object-fit:contain;display:block}
+.view{position:relative;overflow:hidden}.view,.view *{touch-action:none}#zoomT{position:absolute;left:0;right:0;bottom:10px;margin:auto;width:fit-content;min-height:40px!important;padding:6px 16px;background:#062212d9!important;color:var(--act)!important;font-size:16px}#zoomT[hidden]{display:none}.view video{width:100%;height:100%;object-fit:contain;display:block}
 .view p{position:absolute;inset:12px 12px auto;background:#062212d9;padding:8px 12px;border-radius:10px}
 .grid{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,transparent 33.2%,#fff8 33.2% 33.5%,transparent 33.5% 66.5%,#fff8 66.5% 66.8%,transparent 66.8%),linear-gradient(transparent 33.2%,#fff8 33.2% 33.5%,transparent 33.5% 66.5%,#fff8 66.5% 66.8%,transparent 66.8%)}
 .guide{position:absolute;inset:0;margin:auto;width:min(86%,60vh);aspect-ratio:2;height:fit-content;border:2px dashed #fffc;border-radius:50%;pointer-events:none}
@@ -122,7 +122,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 .deck{max-width:none;margin:0;padding:10px max(12px,env(safe-area-inset-right)) 10px 12px;gap:8px;align-content:space-between;overflow:auto}
 #chips button{padding:4px 12px}.tools{gap:6px}.tools>*{flex:1 1 70px;padding:6px;min-height:42px!important;font-size:14px!important}.dial input{height:38px}.dial button{min-height:40px;padding:6px 12px}#pdlg #snap{width:66px;height:66px}}
 </style>
-<dialog id="pdlg" aria-label="Fotocamera Pro"><div class="view"><video id="vid" playsinline muted autoplay></video><div class="grid" id="grid" hidden></div><div class="guide"></div><span id="count" hidden></span><p id="pmsg" role="status"></p></div>
+<dialog id="pdlg" aria-label="Fotocamera Pro"><div class="view" id="view"><video id="vid" playsinline muted autoplay></video><div class="grid" id="grid" hidden></div><div class="guide"></div><span id="count" hidden></span><button type="button" id="zoomT" hidden></button><p id="pmsg" role="status"></p></div>
 <div class="deck"><div id="chips"></div>
 <div class="dial" id="dial" hidden><input id="slide" type="range" min="0" max="1000" aria-label="Valore"><button id="auto" type="button">Auto</button></div>
 <div class="tools"><select id="lens" aria-label="Obiettivo" hidden></select><button id="torch" type="button" aria-pressed="false" hidden>Luce</button><button id="gridb" type="button" aria-pressed="false">Griglia</button><button id="timer" type="button" aria-pressed="false">Timer 2 s</button><button id="burst" type="button" aria-pressed="true">Raffica</button></div>
@@ -450,16 +450,28 @@ $('slide').oninput=()=>{const c=CTL.find(x=>x.k===sel),st=track.getSettings();
   if(MODE[sel]==='exposureMode')for(const k of['iso','exposureTime'])if(man[k]===undefined&&usable(CTL.find(x=>x.k===k))&&st[k])man[k]=st[k];
   if(MODE[sel]==='exposureMode')delete man.exposureCompensation;
   if(sel==='exposureCompensation'){delete man.iso;delete man.exposureTime}
-  man[sel]=toV(c,$('slide').value/1000);chips();$('auto').setAttribute('aria-pressed',false);apply()};
+  man[sel]=toV(c,$('slide').value/1000);if(sel==='zoom'){ls('fg-zoom',man.zoom);zUi()}chips();$('auto').setAttribute('aria-pressed',false);apply()};
 $('auto').onclick=()=>{if(MODE[sel]==='exposureMode'){delete man.iso;delete man.exposureTime;apply()}
-  else if(sel==='zoom'||sel==='exposureCompensation'){man[sel]=sel==='zoom'?Math.max(1,caps.zoom.min):0;apply()}
+  else if(sel==='zoom'||sel==='exposureCompensation'){man[sel]=sel==='zoom'?Math.max(1,caps.zoom.min):0;if(sel==='zoom'){ls('fg-zoom',man.zoom);zUi()}apply()}
   else{delete man[sel];apply()}chips();dial()};
-const stop=()=>{opening++;stream?.getTracks().forEach(t=>t.stop());stream=track=null;$('vid').srcObject=null;$('snap').disabled=true};
+/* zoom della fotocamera con due dita; resta memorizzato, cosi' la taratura della box vale ancora */
+const zBase=()=>Math.max(1,caps.zoom?.min??1);
+const zUi=()=>{const z=man.zoom,on=!!caps.zoom&&z!==undefined&&z>zBase()*1.01;$('zoomT').hidden=!on;if(on){$('zoomT').textContent=`Zoom ${String(near(10,z)).replace('.',',')}×`;$('zoomT').setAttribute('aria-label',`Zoom ${near(10,z)}, tocca per azzerare`)}};
+const zSet=z=>{const c=CTL.find(x=>x.k==='zoom');if(!track||!usable(c))return;man.zoom=Math.max(zBase(),toV(c,toP(c,z)));ls('fg-zoom',man.zoom);zUi();chips();if(sel==='zoom')dial();apply()};
+$('zoomT').onclick=()=>zSet(zBase());
+{const v=$('view'),P=new Map;let d0=0,z0=1;const gap=()=>{const[a,b]=[...P.values()];return Math.max(1,Math.hypot(a[0]-b[0],a[1]-b[1]))};
+v.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2){if(track&&!usable(CTL.find(x=>x.k==='zoom')))pm('Questa fotocamera non concede lo zoom al browser.');d0=gap();z0=man.zoom??track?.getSettings().zoom??1}});
+v.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===2&&d0)zSet(z0*gap()/d0)});
+const end=e=>{P.delete(e.pointerId);d0=0};for(const n of['pointerup','pointercancel','pointerleave'])v.addEventListener(n,end);$('pdlg').addEventListener('close',()=>P.clear())}
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault());
+document.addEventListener('dblclick',e=>e.preventDefault());
+
+const stop=()=>{opening++;$('zoomT').hidden=true;stream?.getTracks().forEach(t=>t.stop());stream=track=null;$('vid').srcObject=null;$('snap').disabled=true};
 const start=async id=>{stop();const me=opening;man={};tch=false;caps={};$('chips').replaceChildren();$('dial').hidden=true;$('torch').hidden=true;$('torch').setAttribute('aria-pressed',false);pm('Apro la fotocamera…');
   try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{...(id?{deviceId:{exact:id}}:{facingMode:{ideal:'environment'}}),width:{ideal:3840},height:{ideal:2160}}});
     if(me!==opening||!$('pdlg').open){s.getTracks().forEach(t=>t.stop());return}
     stream=s;track=s.getVideoTracks()[0];$('vid').srcObject=s;await $('vid').play().catch(()=>{});await new Promise(r=>setTimeout(r,400));if(me!==opening)return;
-    caps=track.getCapabilities?.()||{};$('snap').disabled=false;$('torch').hidden=!caps.torch;if(white&&caps.exposureCompensation?.max>=.7){man.exposureCompensation=toV(CTL[2],toP(CTL[2],.7));apply()}chips();dial();
+    caps=track.getCapabilities?.()||{};$('snap').disabled=false;$('torch').hidden=!caps.torch;if(white&&caps.exposureCompensation?.max>=.7){man.exposureCompensation=toV(CTL[2],toP(CTL[2],.7));apply()}if(caps.zoom&&caps.zoom.max>caps.zoom.min){const z=parseFloat(ls('fg-zoom'));if(z>zBase()){man.zoom=Math.min(caps.zoom.max,z);apply()}}zUi();chips();dial();
     pm(calib?'Togli l\'animale, inquadra la box vuota come fai di solito e scatta.':sel||$('pdlg').classList.contains('simple')?'':'Questa fotocamera non concede comandi manuali al browser. Puoi scattare in automatico, o provare un altro obiettivo.');
     const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput'),now=track.getSettings().deviceId;
     $('lens').hidden=d.length<2;$('lens').replaceChildren(...d.map((x,i)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=`Obiettivo ${i+1}`+(/front/i.test(x.label)?' (frontale)':/back|rear/i.test(x.label)?' (posteriore)':'');o.selected=x.deviceId===now;return o}))}
