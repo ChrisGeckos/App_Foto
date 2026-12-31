@@ -88,7 +88,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <label class="tick" for="date"><input type="checkbox" id="date">Data nel nome</label>
 <button type="button" id="boxT" aria-pressed="false" hidden>Box tarata: no</button><button type="button" id="boxN">Tara la box vuota</button>
 <p>Con la foto originale il logo va sempre in basso.</p>
-<p id="ver">V. 31/12/26 15:38</p></div></div>
+<p id="ver">V. 31/12/26 15:58</p></div></div>
 <div class="side">
 <div class="sel"><div class="mode" role="group" aria-label="Stile della foto"><button type="button" id="mW" aria-pressed="true" title="Sfondo bianco">Bianco</button><button type="button" id="mN" aria-pressed="false" title="Sfondo nero">Nero</button><button type="button" id="mO" aria-pressed="false">Originale</button></div>
 <div class="hd"><button type="button" id="wOn" aria-pressed="true">Logo: sì</button><button type="button" id="wSet" aria-expanded="false" aria-controls="wOpt" aria-label="Regola logo e data" title="Regola logo e data"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div>
@@ -157,7 +157,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 const $=i=>document.getElementById(i), inFrame=!!window.claude;
 const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif','image/gif':'gif'};
 const ls0=k=>{try{return localStorage.getItem(k)}catch{return null}};
-let cur=null,adj={lum:0,sat:0},box=null,boxOn=false,calib=false,nat=ls0('fg-nat')!=='0',qid=0,base=null,stampId=0,queue=[],orig=null,done=null,job=0,white=true,note='',photo=null,pUrl='',dark=false,plain=false,dl=null,work=false,busy=false;
+let cur=null,adj={lum:0,sat:0},box=null,boxOn=false,calib=false,nat=ls0('fg-nat')?ls0('fg-nat')==='1':!/iPhone|iPad|Macintosh/.test(navigator.userAgent),qid=0,base=null,stampId=0,queue=[],orig=null,done=null,job=0,white=true,note='',photo=null,pUrl='',dark=false,plain=false,dl=null,work=false,busy=false;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const say=t=>$('msg').textContent=t;
 const clean=s=>s.trim().replace(/[\\/:*?"<>|\x00-\x1f]+/g,'-').replace(/\s+/g,' ').replace(/^\.+|\.+$/g,'');
@@ -177,7 +177,7 @@ const dist=(m,w,h)=>{const d=new Float32Array(w*h);for(let i=0;i<d.length;i++)d[
   for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;if(x<w-1)u(i,i+1,1);if(y<h-1){u(i,i+w,1);if(x<w-1)u(i,i+w+1,1.41);if(x)u(i,i+w-1,1.41)}}return d};
 const parts=(m,w,h)=>{const id=new Int32Array(w*h),z=[0],st=[];let n=0;for(let s=0;s<m.length;s++){if(!m[s]||id[s])continue;id[s]=++n;z[n]=0;st.push(s);while(st.length){const i=st.pop(),x=i%w;z[n]++;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<m.length&&m[j]&&!id[j]){id[j]=n;st.push(j)}}}return{id,z}};
 const analyze=async blob=>{
-  let im=await createImageBitmap(blob);const lato=Math.max(im.width,im.height);if(lato>3000){const c=cnv(Math.round(im.width*3000/lato),Math.round(im.height*3000/lato)),x=c.getContext('2d');x.imageSmoothingQuality='medium';x.drawImage(im,0,0,c.width,c.height);im.close();im=c;im.close=()=>{}}
+  let im=await createImageBitmap(blob);const lato=Math.max(im.width,im.height);if(lato>4096){const c=cnv(Math.round(im.width*4096/lato),Math.round(im.height*4096/lato)),x=c.getContext('2d');x.imageSmoothingQuality='medium';x.drawImage(im,0,0,c.width,c.height);im.close();im=c;im.close=()=>{}}
   const W=im.width,H=im.height,k=Math.min(1,480/Math.max(W,H)),w=Math.round(W*k),h=Math.round(H*k),d=px(im,w,h),N=w*h;
   const L=i=>d[i*4]*.3+d[i*4+1]*.59+d[i*4+2]*.11,basis=i=>{const x=(i%w)/w-.5,y=((i/w)|0)/h-.5;return[1,x,y,x*x,x*y,y*y]};
   const ring=[];for(let i=0;i<N;i++){const x=(i%w)/w,y=((i/w)|0)/h;if(x<.12||x>.88||y<.12||y>.88)ring.push(i)}
@@ -214,27 +214,32 @@ const analyze=async blob=>{
   const l=i=>(R[i*3]+R[i*3+1]+R[i*3+2])/3;let m=new Uint8Array(N);
   for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const i=y*w+x,a=R[i*3],b=R[i*3+1],c=R[i*3+2],e=Math.abs(l(i+1)-l(i-1))+Math.abs(l(i+w)-l(i-w));if(Math.max(a,b,c)-Math.min(a,b,c)>.13||l(i)<.4||e>.17)m[i]=flat[i]?0:1}
   let D=dist(m,w,h);const rad=Math.max(2,w/130);m=m.map((_,i)=>D[i]<=rad?1:0);D=dist(m.map(v=>1-v),w,h);m=m.map((_,i)=>D[i]>rad?1:0);
-  let P=parts(m,w,h),big=Math.max(...P.z);if(big<N*.004)return no('Non trovo il geco sul foglio: uso l\'originale.');
-  m=m.map((_,i)=>P.id[i]&&P.z[P.id[i]]>big*.06?1:0);
+  let P=parts(m,w,h);const Z=P.z.length,tc=new Uint8Array(Z),ch=new Float32Array(Z);
+  for(let i=0;i<N;i++){const c=P.id[i];if(!c)continue;const x=i%w;if(x<3||x>w-4||i<w*3||i>=N-w*3)tc[c]=1;ch[c]+=Math.max(R[i*3],R[i*3+1],R[i*3+2])-Math.min(R[i*3],R[i*3+1],R[i*3+2])}
+  let main=0,top0=0;for(let c=1;c<Z;c++){const v=P.z[c]*(tc[c]?.35:1)*(.15+ch[c]/P.z[c]);if(v>top0){top0=v;main=c}}
+  const big=P.z[main]||0;if(big<N*.004)return no('Non trovo l\'animale sul foglio: uso l\'originale.');
+  const junk=m.map((v,i)=>v&&P.id[i]!==main&&(tc[P.id[i]]||P.z[P.id[i]]<=big*.06)?(tc[P.id[i]]?1:2):0);
+  m=m.map((v,i)=>v&&!junk[i]?1:0);
   P=parts(m.map(v=>1-v),w,h);const edge=new Set();for(let i=0;i<N;i++){const x=i%w;if(x===0||x===w-1||i<w||i>=N-w)edge.add(P.id[i])}
   m=m.map((v,i)=>v||(!edge.has(P.id[i])&&P.z[P.id[i]]<big*.15)?1:0);
   if(hard){const t=m.slice();for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a=0,n=0;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;n++;a+=m[Y*w+X]}t[y*w+x]=a*2>n?1:0}m=t}
-  return{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,auto:m,edit:new Int8Array(N),warn,share:use.length/N}};
+  return{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,auto:m,junk,edit:new Int8Array(N),warn,share:use.length/N}};
 /* resa finale: si rifa' da sola dopo ritocchi, luce, colore e cambio di fondo */
-/* colore naturale: riporta verso il giallo-bruno gli arancioni che il telefono spinge al rosso; il rosso pieno resta com'e' */
-const natural=v=>{const R=v[0],G=v[1],B=v[2];if(R>=G&&G>=B&&R-B>.02){const h=60*(G-B)/(R-B),a=h<21?(h-15)/6:h>31?(45-h)/14:1,k=a<=0?0:a>=1?1:a*a*(3-2*a),c=Math.min(1,(R-B)/R/.35);v[1]=B+(R-B)*(h+5.5*k*c)/60}
-  const y=v[0]*.3+v[1]*.59+v[2]*.11;for(let c=0;c<3;c++){const t=y+(v[c]-y)*.93;v[c]=t<=0?0:t**1.12}};
+/* colore naturale: polinomio ricavato sovrapponendo lo stesso geco fotografato con Honor 200 Pro e iPhone 12; i neutri restano neutri */
+const NAT=[[0.0909,-0.0883,0.0316,-0.1599,0.0302,0.0256,-0.0767,0.0383,0.0011,-0.0953,0.1229,-0.0442,-0.0052,0.0356,0.094,-0.0059,0.0371,-0.0393,0.0163],[0.1495,-0.0335,-0.0383,-0.0591,-0.0256,-0.0052,-0.0542,-0.025,-0.0124,-0.0615,0.0504,0.0232,-0.0113,0.0065,0.0235,0.0254,0.011,0.0198,0.0166],[0.0867,-0.0362,-0.0024,-0.0106,-0.014,-0.0199,-0.0372,-0.0152,0.0002,-0.0135,0.0242,0.0102,-0.0082,-0.0026,0.0013,0.0203,-0.0108,0.0163,0.0097]],nT=new Float64Array(19);
+const natural=v=>{const r=v[0],g=v[1],b=v[2],R=r*r,G=g*g,B=b*b,T=nT;T[0]=r;T[1]=g;T[2]=b;T[3]=R;T[4]=G;T[5]=B;T[6]=r*g;T[7]=r*b;T[8]=g*b;T[9]=R*r;T[10]=G*g;T[11]=B*b;T[12]=R*g;T[13]=R*b;T[14]=G*r;T[15]=G*b;T[16]=B*r;T[17]=B*g;T[18]=r*g*b;
+  for(let c=0;c<3;c++){const m=NAT[c];let o=v[c];for(let k=0;k<19;k++)o+=m[k]*T[k];v[c]=o<0?0:o>1?1:o}};
 const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,edit}=A0,m=A0.auto.map((v,i)=>edit[i]?+(edit[i]>0):v);
   let x0=w,y0=h,x1=0,y1=0;for(let i=0;i<N;i++)if(m[i]){const x=i%w,y=(i/w)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   if(x1<=x0||y1<=y0)return{note:'Con il ritocco hai tolto tutto: riapri “Ritocca” e tocca “Ricomincia”.'};
-  const gone=edit.some(v=>v<0),Dr=gone?dist(edit.map((v,i)=>v<0?1:0),w,h):null;
+  const out0=edit.map((v,i)=>v<0||(A0.junk[i]===1&&!m[i])?1:0),Dr=out0.some(v=>v)?dist(out0,w,h):null;
   const cut=x0<=2||y0<=2||x1>=w-3||y1>=h-3,size=Math.max(x1-x0,y1-y0),wide=Math.max(x1-x0,(y1-y0)*4/3);
   /* mappa: rosso = geco, verde = da portare al bianco pieno */
   const D=dist(m,w,h),In=dist(m.map(v=>1-v),w,h),mc=cnv(w,h),mx=mc.getContext('2d'),md=mx.createImageData(w,h),cl=v=>v<0?0:v>1?1:v,sl=hard?.17:.3;
-  for(let i=0;i<N;i++){const x=i%w,y=(i/w)|0,g=m[i]?cl(.5+In[i]*sl):cl(.5-D[i]*sl),b=Math.min(x,y,w-1-x,h-1-y)/(w*.05);md.data[i*4]=g*255;md.data[i*4+1]=(dk?cl((7-D[i])/3):Math.max(cl((D[i]/size-.05)/.16),cl(1-b))*(1-g))*255;if(Dr){const z=cl(1-(Dr[i]-1)/3)*(1-g);md.data[i*4+1]=dk?md.data[i*4+1]*(1-z):Math.max(md.data[i*4+1],z*255)}md.data[i*4+2]=dk?cl((In[i]-3)/3)*255:0;md.data[i*4+3]=255}
+  for(let i=0;i<N;i++){const x=i%w,y=(i/w)|0,g=m[i]?cl(.5+In[i]*sl):cl(.5-D[i]*sl),b=Math.min(x,y,w-1-x,h-1-y)/(w*.05);md.data[i*4]=g*255;md.data[i*4+1]=(dk?cl((7-D[i])/3):Math.max(cl((D[i]/size-.05)/.16),cl(1-b))*(1-g))*255;if(Dr){const z=cl(1-(Dr[i]-1)/3)*(1-g);md.data[i*4+1]=dk?md.data[i*4+1]*(1-z):Math.max(md.data[i*4+1],z*255)}md.data[i*4+2]=dk?cl((In[i]-4)/5)*255:0;md.data[i*4+3]=255}
   if(!dk){ /* fondo ricostruito dall'ombra morbida: spariscono polvere, peli e grana */
     const pass=(A,sg)=>{const o=new Float32Array(N),t=new Float32Array(N),q=3;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=9*sg;for(let j=Math.max(0,x-q);j<=Math.min(w-1,x+q);j++){const e=A[y*w+j];if(sg>0?e<v:e>v)v=e}t[y*w+x]=v}for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=9*sg;for(let j=Math.max(0,y-q);j<=Math.min(h-1,y+q);j++){const e=t[j*w+x];if(sg>0?e<v:e>v)v=e}o[y*w+x]=v}return o};
-    const l=new Float32Array(N);for(let i=0;i<N;i++)l[i]=D[i]<1.5?-1:(d[i*4]/BG[i*3]+d[i*4+1]/BG[i*3+1]+d[i*4+2]/BG[i*3+2])/3;
+    const l=new Float32Array(N);for(let i=0;i<N;i++)l[i]=D[i]<1.5||A0.junk[i]===2?-1:(d[i*4]/BG[i*3]+d[i*4+1]/BG[i*3+1]+d[i*4+2]/BG[i*3+2])/3;
     let o=pass(l,-1);for(let i=0;i<N;i++)if(o[i]<0)o[i]=8;o=pass(o,1);
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let a=0,n=0;for(let j=-2;j<=2;j++)for(let u=-2;u<=2;u++){const X=x+u,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;const e=o[Y*w+X];if(e<2){a+=e;n++}}
       const g=md.data[i*4]/255,f=md.data[i*4+1]/255,v=n?a/n:1;let e=Math.min(1,1-Math.max(0,.965-v)*.8);e+=(1-e)*f;md.data[i*4+2]=e*255;md.data[i*4+1]=Math.max(f>.02?f:0,cl((D[i]-3)/4)*(1-g))*255}}
@@ -247,7 +252,7 @@ const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,ed
   const wA=boxed?.3:.75,wB=1-wA,hs=[];for(let i=0;i<N;i+=2)if(m[i]&&In[i]>2){let t=0;for(let c=0;c<3;c++)t=Math.max(t,d[i*4+c]/(av[c]*wA+BG[i*3+c]*wB));hs.push(t)}
   hs.sort((a,b)=>a-b);const top=hs[Math.floor(hs.length*.985)]||1,ex=Math.max(.62,Math.min(1,.93/top));
   const gam=2**(-adj.lum/50*.9),sat=1+adj.sat/50*.8,curve=new Float32Array(2049);for(let i=0;i<=2048;i++){const v=i/1024*.97;let t=v>.8?.8+.2*(1-Math.exp(-(v-.8)/.2)):v;curve[i]=Math.max(0,t+.012*Math.sin((t-.5)*2*Math.PI))**gam}
-  let cutm=null;const lowb=ref*.45,G3=new Float64Array(3),S3=new Float64Array(3);
+  let cutm=null,pale0=false;const lowb=ref*.45,G3=new Float64Array(3),S3=new Float64Array(3);
   const look=(X,Y)=>{if(boxed){let x=X*w-.5,y=Y*h-.5;x=x<0?0:x>w-1.001?w-1.001:x;y=y<0?0:y>h-1.001?h-1.001:y;const a=x|0,b=y|0,p=x-a,q=y-b,l=(b*w+a)*3,e=l+w*3;for(let c=0;c<3;c++)G3[c]=(BG[l+c]*(1-p)+BG[l+3+c]*p)*(1-q)+(BG[e+c]*(1-p)+BG[e+3+c]*p)*q}
     else{const u=X-.5,v=Y-.5;for(let c=0;c<3;c++){const g=C[0][c]+u*C[1][c]+v*C[2][c]+u*u*C[3][c]+u*v*C[4][c]+v*v*C[5][c];G3[c]=g>lowb?g:lowb}}
     S3[0]=av[0]*wA+G3[0]*wB;S3[1]=av[1]*wA+G3[1]*wB;S3[2]=av[2]*wA+G3[2]*wB};
@@ -255,22 +260,25 @@ const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,ed
   if(dk){ /* bordo preciso: filtro guidato sulla distanza dal bianco */
     const n=Math.min(S,900),nv=Math.round(n*3/4),M=n*nv,a=px(out,n,nv),b=px(mk,n,nv),G=new Float32Array(M),T=new Float32Array(M);
     for(let y=0;y<nv;y++)for(let x=0;x<n;x++){const i=y*n+x,u=0;at(x/n*S,y/n*S);G[i]=cl(1-Math.min(a[i*4]/G3[0],a[i*4+1]/G3[1],a[i*4+2]/G3[2]));T[i]=b[i*4]/255}
+    const sm=(v,a,b)=>{v=cl((v-a)/(b-a));return v*v*(3-2*v)},cq=[];for(let i=0;i<N;i+=3)if(m[i]&&In[i]>3){const a=d[i*4]/BG[i*3],b=d[i*4+1]/BG[i*3+1],c=d[i*4+2]/BG[i*3+2];cq.push(Math.max(a,b,c)-Math.min(a,b,c))}
+    cq.sort((a,b)=>a-b);const pale=pale0=(cq[cq.length>>2]||0)<.12,g0=pale?.1:.3,g1=pale?.28:.45,c0=pale?.06:.12,c1=pale?.14:.24; /* animali colorati: vicino al bordo il grigio neutro e' ombra */
+    for(let y=0;y<nv;y++)for(let x=0;x<n;x++){const i=y*n+x;if(!T[i])continue;at(x/n*S,y/n*S);const u=a[i*4]/G3[0],v=a[i*4+1]/G3[1],w2=a[i*4+2]/G3[2];T[i]=Math.max(T[i]*Math.max(sm(Math.max(u,v,w2)-Math.min(u,v,w2),c0,c1),sm(G[i],g0,g1)),pale||b[i*4+2]>250?b[i*4+2]/255:0)}
     const rr=Math.max(3,Math.round(n/110)),box=A=>{const t=new Float32Array(M),o=new Float32Array(M),k=2*rr+1,c=v=>v<0?0:v>=n?n-1:v,e=v=>v<0?0:v>=nv?nv-1:v;for(let y=0;y<nv;y++){let s=0;for(let j=-rr;j<=rr;j++)s+=A[y*n+c(j)];for(let x=0;x<n;x++){t[y*n+x]=s/k;s+=A[y*n+c(x+rr+1)]-A[y*n+c(x-rr)]}}for(let x=0;x<n;x++){let s=0;for(let j=-rr;j<=rr;j++)s+=t[e(j)*n+x];for(let y=0;y<nv;y++){o[y*n+x]=s/k;s+=t[e(y+rr+1)*n+x]-t[e(y-rr)*n+x]}}return o};
     const mg=box(G),mt=box(T),gg=box(G.map(v=>v*v)),gt=box(G.map((v,i)=>v*T[i])),ka=new Float32Array(M),kb=new Float32Array(M);for(let i=0;i<M;i++){ka[i]=(gt[i]-mg[i]*mt[i])/(gg[i]-mg[i]*mg[i]+.0015);kb[i]=mt[i]-ka[i]*mg[i]}
     const A=box(ka),B=box(kb),am=cnv(S,V),ac=am.getContext('2d'),ai=ac.createImageData(S,V),ad=ai.data;
     const R=new Float64Array(3);for(let y=0;y<V;y++){const fy=Math.min(nv-1.001,y*n/S),y0=fy|0,ty=fy-y0;for(let x=0;x<S;x++){const j=y*S+x,i=j*4;if(!q[i+1]&&!q[i+2]){o[i]=o[i+1]=o[i+2]=0;continue}
       at(x,y);for(let c=0;c<3;c++){let h=0;if(q[i+2]>200&&x&&y&&x<S-1&&y<V-1)h=.35*(src[i+c]*4-src[i+c-4]-src[i+c+4]-src[i+c-S*4]-src[i+c+S*4])/4;R[c]=(src[i+c]+h)/G3[c]}
       const fx=Math.min(n-1.001,x*n/S),x0=fx|0,tx=fx-x0,l=y0*n+x0,w1=(1-tx)*(1-ty),w2=tx*(1-ty),w3=(1-tx)*ty,w4=tx*ty,mA=A[l]*w1+A[l+1]*w2+A[l+n]*w3+A[l+n+1]*w4,mB=B[l]*w1+B[l+1]*w2+B[l+n]*w3+B[l+n+1]*w4;
-      const lo=Math.min(R[0],R[1],R[2]);let t=cl((mA*cl(1-lo)+mB-.46)/.46);t=Math.max(t,q[i+2]/255)*q[i+1]/255;
+      const lo=Math.min(R[0],R[1],R[2]);let t=cl((mA*cl(1-lo)+mB-.46)/.46);t=Math.max(t,pale0?q[i+2]/255:q[i+2]>250?1:0)*q[i+1]/255;
       if(q[i+2]>250){cnt++;if(src[i]>250&&src[i+1]>250&&src[i+2]>250)hot++}
-      for(let c=0;c<3;c++){const f=t>.02?Math.max(0,(R[c]-(1-t)*.9)/t):0;R[c]=curve[Math.min(2048,f*G3[c]/S3[c]*ex*1024|0)]}if(nat)natural(R);const yy=R[0]*.3+R[1]*.59+R[2]*.11;for(let c=0;c<3;c++)o[i+c]=255*t*(yy+(R[c]-yy)*sat);ad[i+3]=t*255}}
+      for(let c=0;c<3;c++){const f=t>.02?Math.max(0,(R[c]-(1-t)*.9)/t):0;R[c]=curve[Math.min(2048,f*G3[c]/S3[c]*ex*1024|0)]}if(nat&&t>.004)natural(R);const yy=R[0]*.3+R[1]*.59+R[2]*.11;for(let c=0;c<3;c++)o[i+c]=255*t*(yy+(R[c]-yy)*sat);ad[i+3]=t*255}}
     ac.putImageData(ai,0,0);cutm=am}
   else{const r=new Float64Array(3),a3=new Float64Array(3);for(let y=0;y<V;y++){for(let x=0;x<S;x++){const i=(y*S+x)*4,g=q[i]/255,f=q[i+1]/255;if(f>.995){o[i]=o[i+1]=o[i+2]=q[i+2];continue}
     at(x,y);
     for(let c=0;c<3;c++){let e=0;if(g>.5&&x&&y&&x<S-1&&y<V-1)e=.35*(src[i+c]*4-src[i+c-4]-src[i+c+4]-src[i+c-S*4]-src[i+c+S*4])/4;r[c]=(src[i+c]+e)/G3[c]}
     if(g>.9){cnt++;if(src[i]>250&&src[i+1]>250&&src[i+2]>250)hot++}
     const gr=(r[0]+r[1]+r[2])/3;
-    for(let c=0;c<3;c++)a3[c]=curve[Math.max(0,Math.min(2048,r[c]*G3[c]/S3[c]*ex*1024|0))];if(nat)natural(a3);const yy=a3[0]*.3+a3[1]*.59+a3[2]*.11;
+    for(let c=0;c<3;c++)a3[c]=curve[Math.max(0,Math.min(2048,r[c]*G3[c]/S3[c]*ex*1024|0))];if(nat&&g>.004)natural(a3);const yy=a3[0]*.3+a3[1]*.59+a3[2]*.11;
     for(let c=0;c<3;c++){const a=Math.max(0,Math.min(1,yy+(a3[c]-yy)*sat));let n=gr+(r[c]-gr)*.35;n=1-Math.max(0,.965-n)*.8;n=Math.min(1,n);n+=(q[i+2]/255-n)*f;o[i+c]=255*(a*g+n*(1-g))}}}}
   oc.putImageData(od,0,0);
   const am=cnv(w,h),ax=am.getContext('2d'),ad=ax.createImageData(w,h);for(let i=0;i<N;i++)ad.data[i*4+3]=md.data[i*4];ax.putImageData(ad,0,0);
@@ -483,7 +491,7 @@ const start=async id=>{stop();const me=opening;man={};tch=false;caps={};$('chips
   try{const s=await navigator.mediaDevices.getUserMedia({audio:false,video:{...(id?{deviceId:{exact:id}}:{facingMode:{ideal:'environment'}}),width:{ideal:3840},height:{ideal:2160}}});
     if(me!==opening||!$('pdlg').open){s.getTracks().forEach(t=>t.stop());return}
     stream=s;track=s.getVideoTracks()[0];$('vid').srcObject=s;await $('vid').play().catch(()=>{});await new Promise(r=>setTimeout(r,400));if(me!==opening)return;
-    caps=track.getCapabilities?.()||{};$('snap').disabled=false;$('torch').hidden=!caps.torch;if(white&&caps.exposureCompensation?.max>=.7){man.exposureCompensation=toV(CTL[2],toP(CTL[2],.7));apply()}if(caps.zoom&&caps.zoom.max>caps.zoom.min){const z=parseFloat(ls('fg-zoom'));if(z>zBase()){man.zoom=Math.min(caps.zoom.max,z);apply()}}zUi();chips();dial();
+    caps=track.getCapabilities?.()||{};$('snap').disabled=false;$('torch').hidden=!caps.torch;if(caps.zoom&&caps.zoom.max>caps.zoom.min){const z=parseFloat(ls('fg-zoom'));if(z>zBase()){man.zoom=Math.min(caps.zoom.max,z);apply()}}zUi();chips();dial();
     pm(calib?'Togli l\'animale, inquadra la box vuota come fai di solito e scatta.':sel||$('pdlg').classList.contains('simple')?'':'Questa fotocamera non concede comandi manuali al browser. Puoi scattare in automatico, o provare un altro obiettivo.');
     const d=(await navigator.mediaDevices.enumerateDevices()).filter(x=>x.kind==='videoinput'),now=track.getSettings().deviceId;
     $('lens').hidden=d.length<2;$('lens').replaceChildren(...d.map((x,i)=>{const o=document.createElement('option');o.value=x.deviceId;o.textContent=`Obiettivo ${i+1}`+(/front/i.test(x.label)?' (frontale)':/back|rear/i.test(x.label)?' (posteriore)':'');o.selected=x.deviceId===now;return o}))}
