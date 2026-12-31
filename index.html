@@ -53,7 +53,7 @@ h1{font-size:30px;padding:12px 16px 10px}
 #app{height:100%;min-height:270px;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr) clamp(196px,27vw,290px)}
 h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
 .stage{height:auto;min-height:0;margin:10px 0 10px max(12px,env(safe-area-inset-left))}
-#full{padding:0 4px;min-height:36px}.opt{width:min(440px,calc(100% - 16px));grid-template-columns:1fr 1fr;align-items:center}.opt p{grid-column:1/-1}.stage.open .finder img,.stage.open .finder canvas{object-position:right}.fixb{flex-direction:row}.stage:not(.open) .fixb{flex-direction:column}.stage:not(.open) .fixb button{width:124px}.side{grid-area:1/2/3/3;padding:10px max(12px,env(safe-area-inset-right)) 10px 10px;gap:6px;grid-template-rows:auto minmax(0,1fr) auto;overflow:auto}.sel{grid-template-columns:1fr}
+#full{padding:0 4px;min-height:36px}.opt{width:min(440px,calc(100% - 16px));grid-template-columns:1fr 1fr;align-items:center}.opt p{grid-column:1/-1}.adj{grid-template-columns:1fr 1fr;gap:2px 14px;width:min(300px,100%);padding:8px 12px}.adj .tick{grid-column:1/-1;min-height:34px}.stage.open .finder img,.stage.open .finder canvas{object-position:right}.fixb{flex-direction:row}.stage:not(.open) .fixb{flex-direction:column}.stage:not(.open) .fixb button{width:124px}.side{grid-area:1/2/3/3;padding:10px max(12px,env(safe-area-inset-right)) 10px 10px;gap:6px;grid-template-rows:auto minmax(0,1fr) auto;overflow:auto}.sel{grid-template-columns:1fr}
 .shoot{grid-template:minmax(48px,1fr) 44px/1fr 1fr;max-height:240px}.shoot>:first-child{grid-column:1/-1}.shoot>div{display:grid}.shoot .btn,.shoot button{min-height:44px}.shoot .big{font-size:20px}
 .bar{grid-area:2/1;padding:6px 12px max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:4px}
 .info{font-size:14px;min-height:22px}#nonum{min-height:30px}
@@ -78,7 +78,8 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 </div>
 <div class="fix" id="fix" hidden>
 <div class="adj" id="adj" hidden><div><label for="aL">Luce <b id="aLv">0</b></label><input type="range" id="aL" min="-50" max="50" step="2" value="0"></div>
-<div><label for="aS">Saturazione <b id="aSv">0</b></label><input type="range" id="aS" min="-50" max="50" step="2" value="0"></div></div>
+<div><label for="aS">Saturazione <b id="aSv">0</b></label><input type="range" id="aS" min="-50" max="50" step="2" value="0"></div>
+<label class="tick" for="aN"><input type="checkbox" id="aN">Colore naturale</label></div>
 <div class="fixb"><button type="button" id="edB"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 4c-4 1.500-8 5.500-9.500 9l1.800 1.700C16 13 19 8.500 20 4z"/><path d="M9.500 14.500c-2.500-.3-3.500 1.500-3.500 3 0 1.200-.8 2-2 2.300 3 .9 7.200.2 7.200-3.600"/></svg>Ritocca</button><button type="button" id="adB" aria-expanded="false" aria-controls="adj" aria-label="Luce e colore"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2.300M12 18.700V21M3 12h2.300M18.700 12H21M5.600 5.600l1.700 1.700M16.700 16.700l1.700 1.700M18.400 5.600l-1.700 1.700M7.300 16.700l-1.700 1.700"/></svg>Luce</button><button type="button" id="aZ" hidden>Azzera</button><button type="button" id="zoB"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5.500 5.500M10.500 8v5M8 10.500h5"/></svg>Ingrandisci</button></div></div>
 <div class="opt" id="wOpt" hidden>
 <div class="two" role="group" aria-label="Posizione del logo"><button type="button" id="wB">Dietro</button><button type="button" id="wC">In basso</button></div>
@@ -87,7 +88,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <label class="tick" for="date"><input type="checkbox" id="date">Data nel nome</label>
 <button type="button" id="boxT" aria-pressed="false" hidden>Box tarata: no</button><button type="button" id="boxN">Tara la box vuota</button>
 <p>Con la foto originale il logo va sempre in basso.</p>
-<p id="ver">V. 31/12/26 15/03</p></div></div>
+<p id="ver">V. 31/12/26 15:38</p></div></div>
 <div class="side">
 <div class="sel"><div class="mode" role="group" aria-label="Stile della foto"><button type="button" id="mW" aria-pressed="true" title="Sfondo bianco">Bianco</button><button type="button" id="mN" aria-pressed="false" title="Sfondo nero">Nero</button><button type="button" id="mO" aria-pressed="false">Originale</button></div>
 <div class="hd"><button type="button" id="wOn" aria-pressed="true">Logo: sì</button><button type="button" id="wSet" aria-expanded="false" aria-controls="wOpt" aria-label="Regola logo e data" title="Regola logo e data"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div></div>
@@ -155,7 +156,8 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 {
 const $=i=>document.getElementById(i), inFrame=!!window.claude;
 const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic':'heic','image/heif':'heif','image/gif':'gif'};
-let cur=null,adj={lum:0,sat:0},box=null,boxOn=false,calib=false,qid=0,base=null,stampId=0,queue=[],orig=null,done=null,job=0,white=true,note='',photo=null,pUrl='',dark=false,plain=false,dl=null,work=false,busy=false;
+const ls0=k=>{try{return localStorage.getItem(k)}catch{return null}};
+let cur=null,adj={lum:0,sat:0},box=null,boxOn=false,calib=false,nat=ls0('fg-nat')!=='0',qid=0,base=null,stampId=0,queue=[],orig=null,done=null,job=0,white=true,note='',photo=null,pUrl='',dark=false,plain=false,dl=null,work=false,busy=false;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
 const say=t=>$('msg').textContent=t;
 const clean=s=>s.trim().replace(/[\\/:*?"<>|\x00-\x1f]+/g,'-').replace(/\s+/g,' ').replace(/^\.+|\.+$/g,'');
@@ -219,6 +221,9 @@ const analyze=async blob=>{
   if(hard){const t=m.slice();for(let y=0;y<h;y++)for(let x=0;x<w;x++){let a=0,n=0;for(let j=-4;j<=4;j++)for(let i=-4;i<=4;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;n++;a+=m[Y*w+X]}t[y*w+x]=a*2>n?1:0}m=t}
   return{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,auto:m,edit:new Int8Array(N),warn,share:use.length/N}};
 /* resa finale: si rifa' da sola dopo ritocchi, luce, colore e cambio di fondo */
+/* colore naturale: riporta verso il giallo-bruno gli arancioni che il telefono spinge al rosso; il rosso pieno resta com'e' */
+const natural=v=>{const R=v[0],G=v[1],B=v[2];if(R>=G&&G>=B&&R-B>.02){const h=60*(G-B)/(R-B),a=h<21?(h-15)/6:h>31?(45-h)/14:1,k=a<=0?0:a>=1?1:a*a*(3-2*a),c=Math.min(1,(R-B)/R/.35);v[1]=B+(R-B)*(h+5.5*k*c)/60}
+  const y=v[0]*.3+v[1]*.59+v[2]*.11;for(let c=0;c<3;c++){const t=y+(v[c]-y)*.93;v[c]=t<=0?0:t**1.12}};
 const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,edit}=A0,m=A0.auto.map((v,i)=>edit[i]?+(edit[i]>0):v);
   let x0=w,y0=h,x1=0,y1=0;for(let i=0;i<N;i++)if(m[i]){const x=i%w,y=(i/w)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   if(x1<=x0||y1<=y0)return{note:'Con il ritocco hai tolto tutto: riapri “Ritocca” e tocca “Ricomincia”.'};
@@ -227,11 +232,17 @@ const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,ed
   /* mappa: rosso = geco, verde = da portare al bianco pieno */
   const D=dist(m,w,h),In=dist(m.map(v=>1-v),w,h),mc=cnv(w,h),mx=mc.getContext('2d'),md=mx.createImageData(w,h),cl=v=>v<0?0:v>1?1:v,sl=hard?.17:.3;
   for(let i=0;i<N;i++){const x=i%w,y=(i/w)|0,g=m[i]?cl(.5+In[i]*sl):cl(.5-D[i]*sl),b=Math.min(x,y,w-1-x,h-1-y)/(w*.05);md.data[i*4]=g*255;md.data[i*4+1]=(dk?cl((7-D[i])/3):Math.max(cl((D[i]/size-.05)/.16),cl(1-b))*(1-g))*255;if(Dr){const z=cl(1-(Dr[i]-1)/3)*(1-g);md.data[i*4+1]=dk?md.data[i*4+1]*(1-z):Math.max(md.data[i*4+1],z*255)}md.data[i*4+2]=dk?cl((In[i]-3)/3)*255:0;md.data[i*4+3]=255}
+  if(!dk){ /* fondo ricostruito dall'ombra morbida: spariscono polvere, peli e grana */
+    const pass=(A,sg)=>{const o=new Float32Array(N),t=new Float32Array(N),q=3;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=9*sg;for(let j=Math.max(0,x-q);j<=Math.min(w-1,x+q);j++){const e=A[y*w+j];if(sg>0?e<v:e>v)v=e}t[y*w+x]=v}for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=9*sg;for(let j=Math.max(0,y-q);j<=Math.min(h-1,y+q);j++){const e=t[j*w+x];if(sg>0?e<v:e>v)v=e}o[y*w+x]=v}return o};
+    const l=new Float32Array(N);for(let i=0;i<N;i++)l[i]=D[i]<1.5?-1:(d[i*4]/BG[i*3]+d[i*4+1]/BG[i*3+1]+d[i*4+2]/BG[i*3+2])/3;
+    let o=pass(l,-1);for(let i=0;i<N;i++)if(o[i]<0)o[i]=8;o=pass(o,1);
+    for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let a=0,n=0;for(let j=-2;j<=2;j++)for(let u=-2;u<=2;u++){const X=x+u,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;const e=o[Y*w+X];if(e<2){a+=e;n++}}
+      const g=md.data[i*4]/255,f=md.data[i*4+1]/255,v=n?a/n:1;let e=Math.min(1,1-Math.max(0,.965-v)*.8);e+=(1-e)*f;md.data[i*4+2]=e*255;md.data[i*4+1]=Math.max(f>.02?f:0,cl((D[i]-3)/4)*(1-g))*255}}
   mx.putImageData(md,0,0);
   const tL=x0<=2,tR=x1>=w-3,tT=y0<=2,tB=y1>=h-3;let side=wide/k*(cut?1.1:1.18);if(tL&&tR)side=W;else if((tL||tR)&&wide/k<=W)side=Math.min(side,W);else if(tT&&tB)side=Math.max(side,Math.min(W,H*4/3));
   const S=Math.round(Math.min(side,max)/4)*4,V=S*3/4,z=S/side,ox=tL?0:tR?W-side:(x0+x1)/2/k-side/2,vh=side*3/4,oy=tT&&tB?(H-vh)/2:tB?H-vh:tT?0:(y0+y1)/2/k-vh/2;
   const out=cnv(S,V),oc=out.getContext('2d',{willReadFrequently:true}),mk=cnv(S,V),kc=mk.getContext('2d',{willReadFrequently:true});
-  oc.fillStyle='#fff';oc.fillRect(0,0,S,V);kc.fillStyle=dk?'#000':'#0f0';kc.fillRect(0,0,S,V);for(const[c,g]of[[oc,im],[kc,mc]]){c.imageSmoothingQuality='high';c.drawImage(g,-ox*z,-oy*z,W*z,H*z)}
+  oc.fillStyle='#fff';oc.fillRect(0,0,S,V);kc.fillStyle=dk?'#000':'#0ff';kc.fillRect(0,0,S,V);for(const[c,g]of[[oc,im],[kc,mc]]){c.imageSmoothingQuality='high';c.drawImage(g,-ox*z,-oy*z,W*z,H*z)}
   const od=oc.getImageData(0,0,S,V),o=od.data,q=kc.getImageData(0,0,S,V).data,src=new Uint8ClampedArray(o);let hot=0,cnt=0;
   const wA=boxed?.3:.75,wB=1-wA,hs=[];for(let i=0;i<N;i+=2)if(m[i]&&In[i]>2){let t=0;for(let c=0;c<3;c++)t=Math.max(t,d[i*4+c]/(av[c]*wA+BG[i*3+c]*wB));hs.push(t)}
   hs.sort((a,b)=>a-b);const top=hs[Math.floor(hs.length*.985)]||1,ex=Math.max(.62,Math.min(1,.93/top));
@@ -252,15 +263,15 @@ const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,ed
       const fx=Math.min(n-1.001,x*n/S),x0=fx|0,tx=fx-x0,l=y0*n+x0,w1=(1-tx)*(1-ty),w2=tx*(1-ty),w3=(1-tx)*ty,w4=tx*ty,mA=A[l]*w1+A[l+1]*w2+A[l+n]*w3+A[l+n+1]*w4,mB=B[l]*w1+B[l+1]*w2+B[l+n]*w3+B[l+n+1]*w4;
       const lo=Math.min(R[0],R[1],R[2]);let t=cl((mA*cl(1-lo)+mB-.46)/.46);t=Math.max(t,q[i+2]/255)*q[i+1]/255;
       if(q[i+2]>250){cnt++;if(src[i]>250&&src[i+1]>250&&src[i+2]>250)hot++}
-      for(let c=0;c<3;c++){const f=t>.02?Math.max(0,(R[c]-(1-t)*.9)/t):0;R[c]=curve[Math.min(2048,f*G3[c]/S3[c]*ex*1024|0)]}const yy=R[0]*.3+R[1]*.59+R[2]*.11;for(let c=0;c<3;c++)o[i+c]=255*t*(yy+(R[c]-yy)*sat);ad[i+3]=t*255}}
+      for(let c=0;c<3;c++){const f=t>.02?Math.max(0,(R[c]-(1-t)*.9)/t):0;R[c]=curve[Math.min(2048,f*G3[c]/S3[c]*ex*1024|0)]}if(nat)natural(R);const yy=R[0]*.3+R[1]*.59+R[2]*.11;for(let c=0;c<3;c++)o[i+c]=255*t*(yy+(R[c]-yy)*sat);ad[i+3]=t*255}}
     ac.putImageData(ai,0,0);cutm=am}
-  else{const r=new Float64Array(3),a3=new Float64Array(3);for(let y=0;y<V;y++){for(let x=0;x<S;x++){const i=(y*S+x)*4,g=q[i]/255,f=q[i+1]/255;if(f>.995){o[i]=o[i+1]=o[i+2]=255;continue}
+  else{const r=new Float64Array(3),a3=new Float64Array(3);for(let y=0;y<V;y++){for(let x=0;x<S;x++){const i=(y*S+x)*4,g=q[i]/255,f=q[i+1]/255;if(f>.995){o[i]=o[i+1]=o[i+2]=q[i+2];continue}
     at(x,y);
     for(let c=0;c<3;c++){let e=0;if(g>.5&&x&&y&&x<S-1&&y<V-1)e=.35*(src[i+c]*4-src[i+c-4]-src[i+c+4]-src[i+c-S*4]-src[i+c+S*4])/4;r[c]=(src[i+c]+e)/G3[c]}
     if(g>.9){cnt++;if(src[i]>250&&src[i+1]>250&&src[i+2]>250)hot++}
     const gr=(r[0]+r[1]+r[2])/3;
-    for(let c=0;c<3;c++)a3[c]=curve[Math.max(0,Math.min(2048,r[c]*G3[c]/S3[c]*ex*1024|0))];const yy=a3[0]*.3+a3[1]*.59+a3[2]*.11;
-    for(let c=0;c<3;c++){const a=Math.max(0,Math.min(1,yy+(a3[c]-yy)*sat));let n=gr+(r[c]-gr)*.35;n=1-Math.max(0,.965-n)*.8;n=Math.min(1,n);n+=(1-n)*f;o[i+c]=255*(a*g+n*(1-g))}}}}
+    for(let c=0;c<3;c++)a3[c]=curve[Math.max(0,Math.min(2048,r[c]*G3[c]/S3[c]*ex*1024|0))];if(nat)natural(a3);const yy=a3[0]*.3+a3[1]*.59+a3[2]*.11;
+    for(let c=0;c<3;c++){const a=Math.max(0,Math.min(1,yy+(a3[c]-yy)*sat));let n=gr+(r[c]-gr)*.35;n=1-Math.max(0,.965-n)*.8;n=Math.min(1,n);n+=(q[i+2]/255-n)*f;o[i+c]=255*(a*g+n*(1-g))}}}}
   oc.putImageData(od,0,0);
   const am=cnv(w,h),ax=am.getContext('2d'),ad=ax.createImageData(w,h);for(let i=0;i<N;i++)ad.data[i*4+3]=md.data[i*4];ax.putImageData(ad,0,0);
   const n=A0.warn?[A0.warn]:[];if(cut)n.push('L\'animale esce dall\'inquadratura: se lo vuoi intero, allontanati un po\'.');
@@ -332,6 +343,7 @@ const quick=async()=>{if(qBusy){qMore=true;return}qBusy=true;do{qMore=false;cons
 const redo=async()=>{if(!cur?.im||!white||busy)return;const me=++job;qid++;qMore=false;stampId++;work=true;refresh();say('Aggiorno la foto…');await new Promise(r=>setTimeout(r,30));if(me!==job)return;
   try{const o=render(cur,dark);base=o.canvas?o:base;note=o.note||''}catch{note='Non riesco ad applicare la modifica.'}await finish(me)};
 for(const[i,k]of[['aL','lum'],['aS','sat']]){$(i).oninput=()=>{adj[k]=+$(i).value;adjUi();if(!work)quick()};$(i).onchange=()=>{adj[k]=+$(i).value;redo()}}
+$('aN').checked=nat;$('aN').onchange=()=>{nat=$('aN').checked;ls('fg-nat',nat?'1':'0');redo()};
 $('aZ').onclick=()=>{adj={lum:0,sat:0};adjUi();redo()};
 $('adB').onclick=()=>{const h=$('adj').hidden=!$('adj').hidden;$('adB').setAttribute('aria-expanded',!h);refresh()};
 
