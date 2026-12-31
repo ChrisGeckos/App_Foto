@@ -41,7 +41,7 @@ h1{font-size:30px;padding:12px 16px 10px}
 .fix{position:absolute;left:8px;bottom:8px;right:8px;display:grid;gap:6px;pointer-events:none}.fix>*{pointer-events:auto;justify-self:start}
 .fixb{display:flex;gap:6px}.fixb [hidden]{display:none}.fix button{min-height:40px;padding:6px 12px;font-size:14px;background:#0a361ce6;color:var(--ink);border:1px solid #4d8462}.fix button[aria-expanded=true]{background:#f2f8ee;color:#16210a}
 .adj{display:grid;gap:4px;width:min(230px,100%);padding:10px 12px;font-size:14px;border-radius:14px;background:#0a361cf2;border:1px solid #4d8462;line-height:1.3}.adj[hidden]{display:none}.adj input{width:100%;height:30px;margin:0;display:block;accent-color:var(--act)}.adj button{min-height:36px}
-.opt h2{grid-column:1/-1;font-size:16px;margin:6px 0 0;color:var(--act)}.opt h2:first-child{margin-top:0}.opt span{display:block;margin-bottom:3px}.opt .two button{font-size:13px}#boxN,#boxT{background:var(--pan)!important}#app #boxT[aria-pressed=true]{background:#f2f8ee!important}#boxT[hidden]{display:none}#boxT[hidden]+#boxN{grid-column:1/-1}
+.opt h2{grid-column:1/-1;font-size:16px;margin:6px 0 0;color:var(--act)}.opt h2:first-child{margin-top:0}.opt span{display:block;margin-bottom:3px}.opt .two button{font-size:13px}#toneR{grid-column:1/-1}#toneR[hidden]{display:none}#boxN,#boxT{background:var(--pan)!important}#app #boxT[aria-pressed=true]{background:#f2f8ee!important}#boxT[hidden]{display:none}#boxT[hidden]+#boxN{grid-column:1/-1}
 .calib .guide{display:none}
 .tick{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:700}.tick input{width:22px;height:22px;accent-color:var(--act)}
 .bar{flex:1;background:var(--bg);color:var(--ink);padding:14px 16px 24px;display:flex;flex-direction:column;gap:10px}
@@ -88,13 +88,14 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <p id="pNote"></p>
 <h2>Box</h2>
 <button type="button" id="boxT" aria-pressed="false" hidden>Box tarata: no</button><button type="button" id="boxN">Tara la box vuota</button>
+<div id="toneR" hidden><span id="lbT">Bianco del fondo</span><div class="two" role="group" aria-labelledby="lbT"><button type="button" id="tB">Della box</button><button type="button" id="tP">Puro</button></div></div>
 <h2>Logo e nome</h2>
 <div class="two" role="group" aria-label="Posizione del logo"><button type="button" id="wB">Dietro</button><button type="button" id="wC">In basso</button></div>
 <div><label for="wA">Intensità <b id="wAv"></b></label><input type="range" id="wA" min="5" max="100" step="5"></div>
 <div><input class="vh" id="wF" type="file" accept="image/*"><label class="btn" for="wF" id="wFl">Usa un altro logo</label></div>
 <label class="tick" for="date"><input type="checkbox" id="date">Data nel nome</label>
 <p>Con la foto originale il logo va sempre in basso.</p>
-<p id="ver">V. 31/12/26 16:14</p>
+<p id="ver">V. 31/12/26 17:55</p>
 </div></div>
 <div class="side">
 <div class="sel"><div class="mode" role="group" aria-label="Stile della foto"><button type="button" id="mW" aria-pressed="true" title="Sfondo bianco">Bianco</button><button type="button" id="mN" aria-pressed="false" title="Sfondo nero">Nero</button><button type="button" id="mO" aria-pressed="false">Originale</button></div>
@@ -166,7 +167,7 @@ const EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/heic'
 const ls0=k=>{try{return localStorage.getItem(k)}catch{return null}};
 /* telefono con cui si fotografa e fotocamera da usare: scelte salvate */
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent),pick=(k,l,d)=>l.includes(ls0(k))?ls0(k):d;
-let phone=pick('fg-phone',['honor','iphone'],IOS?'iphone':'honor'),shot=pick('fg-shot',['tel','app'],'tel'),source=pick('fg-src',['tel','app'],'tel'),boxes={};
+let phone=pick('fg-phone',['honor','iphone'],IOS?'iphone':'honor'),shot=pick('fg-shot',['tel','app'],'tel'),source=pick('fg-src',['tel','app'],'tel'),tone=pick('fg-tone',['box','puro'],'box'),boxes={};
 const natOf=()=>ls0('fg-nat-'+phone)?ls0('fg-nat-'+phone)==='1':phone==='honor',slot=c=>phone+'-'+c;
 let cur=null,adj={lum:0,sat:0},boxOn=false,calib=false,nat=natOf(),qid=0,base=null,stampId=0,queue=[],orig=null,done=null,job=0,white=true,note='',photo=null,pUrl='',dark=false,plain=false,dl=null,work=false,busy=false;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch{return null}};
@@ -186,6 +187,9 @@ const solve=(A,B)=>{const n=B.length;for(let i=0;i<n;i++){let p=i;for(let j=i+1;
 const dist=(m,w,h)=>{const d=new Float32Array(w*h);for(let i=0;i<d.length;i++)d[i]=m[i]?0:1e6;const u=(i,j,c)=>{if(d[j]+c<d[i])d[i]=d[j]+c};
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(x)u(i,i-1,1);if(y){u(i,i-w,1);if(x)u(i,i-w-1,1.41);if(x<w-1)u(i,i-w+1,1.41)}}
   for(let y=h-1;y>=0;y--)for(let x=w-1;x>=0;x--){const i=y*w+x;if(x<w-1)u(i,i+1,1);if(y<h-1){u(i,i+w,1);if(x<w-1)u(i,i+w+1,1.41);if(x)u(i,i+w-1,1.41)}}return d};
+const fill=(a,w,h)=>{ /* riempie i vuoti (-1) sfumando dai valori attorno */
+  if(w<2&&h<2)return a[0]<0?a.map(()=>1):a;const W=(w+1)>>1,H=(h+1)>>1,s=new Float32Array(W*H),n=new Float32Array(W*H);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const v=a[y*w+x];if(v>=0){const j=(y>>1)*W+(x>>1);s[j]+=v;n[j]++}}
+  const c=fill(s.map((v,i)=>n[i]?v/n[i]:-1),W,H),o=a.slice();for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(a[y*w+x]<0){const X=Math.max(0,Math.min(W-1,(x-.5)/2)),Y=Math.max(0,Math.min(H-1,(y-.5)/2)),p=X|0,q=Y|0,u=X-p,v=Y-q,P=Math.min(W-1,p+1),Q=Math.min(H-1,q+1);o[y*w+x]=(c[q*W+p]*(1-u)+c[q*W+P]*u)*(1-v)+(c[Q*W+p]*(1-u)+c[Q*W+P]*u)*v}return o};
 const parts=(m,w,h)=>{const id=new Int32Array(w*h),z=[0],st=[];let n=0;for(let s=0;s<m.length;s++){if(!m[s]||id[s])continue;id[s]=++n;z[n]=0;st.push(s);while(st.length){const i=st.pop(),x=i%w;z[n]++;for(const j of[x?i-1:-1,x<w-1?i+1:-1,i-w,i+w])if(j>=0&&j<m.length&&m[j]&&!id[j]){id[j]=n;st.push(j)}}}return{id,z}};
 const analyze=async blob=>{const box=boxes[slot(source)];
   let im=await createImageBitmap(blob);const lato=Math.max(im.width,im.height);if(lato>4096){const c=cnv(Math.round(im.width*4096/lato),Math.round(im.height*4096/lato)),x=c.getContext('2d');x.imageSmoothingQuality='medium';x.drawImage(im,0,0,c.width,c.height);im.close();im=c;im.close=()=>{}}
@@ -240,20 +244,24 @@ const analyze=async blob=>{const box=boxes[slot(source)];
 const NAT=[[0.0909,-0.0883,0.0316,-0.1599,0.0302,0.0256,-0.0767,0.0383,0.0011,-0.0953,0.1229,-0.0442,-0.0052,0.0356,0.094,-0.0059,0.0371,-0.0393,0.0163],[0.1495,-0.0335,-0.0383,-0.0591,-0.0256,-0.0052,-0.0542,-0.025,-0.0124,-0.0615,0.0504,0.0232,-0.0113,0.0065,0.0235,0.0254,0.011,0.0198,0.0166],[0.0867,-0.0362,-0.0024,-0.0106,-0.014,-0.0199,-0.0372,-0.0152,0.0002,-0.0135,0.0242,0.0102,-0.0082,-0.0026,0.0013,0.0203,-0.0108,0.0163,0.0097]],nT=new Float64Array(19);
 const natural=v=>{const r=v[0],g=v[1],b=v[2],R=r*r,G=g*g,B=b*b,T=nT;T[0]=r;T[1]=g;T[2]=b;T[3]=R;T[4]=G;T[5]=B;T[6]=r*g;T[7]=r*b;T[8]=g*b;T[9]=R*r;T[10]=G*g;T[11]=B*b;T[12]=R*g;T[13]=R*b;T[14]=G*r;T[15]=G*b;T[16]=B*r;T[17]=B*g;T[18]=r*g*b;
   for(let c=0;c<3;c++){const m=NAT[c];let o=v[c];for(let k=0;k<19;k++)o+=m[k]*T[k];v[c]=o<0?0:o>1?1:o}};
-const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,edit}=A0,m=A0.auto.map((v,i)=>edit[i]?+(edit[i]>0):v);
+/* bianco del fondo: puro, o quello misurato nella foto della box vuota */
+const toneOf=()=>{const b=boxes[slot(source)];if(!b||tone!=='box')return[1,1,1];if(!b.t){const m=[0,1,2].map(c=>{const v=[];for(let i=c;i<b.d.length;i+=15)v.push(b.d[i]);v.sort((x,y)=>x-y);return v[v.length>>1]}),k=Math.max(1,235/Math.max(...m));const M=Math.max(...m)*k,q=M-Math.min(...m)*k,j=q>9?9/q:1; /* tinta appena accennata: una luce calda non deve ingiallire il fondo */b.t=m.map(v=>Math.min(1,(M-(M-v*k)*j)/255))}return b.t};
+const render=(A0,dk,max=2048)=>{const TN=toneOf();const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,edit}=A0,m=A0.auto.map((v,i)=>edit[i]?+(edit[i]>0):v);
   let x0=w,y0=h,x1=0,y1=0;for(let i=0;i<N;i++)if(m[i]){const x=i%w,y=(i/w)|0;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)}
   if(x1<=x0||y1<=y0)return{note:'Con il ritocco hai tolto tutto: riapri “Ritocca” e tocca “Ricomincia”.'};
   const out0=edit.map((v,i)=>v<0||(A0.junk[i]===1&&!m[i])?1:0),Dr=out0.some(v=>v)?dist(out0,w,h):null;
   const cut=x0<=2||y0<=2||x1>=w-3||y1>=h-3,size=Math.max(x1-x0,y1-y0),wide=Math.max(x1-x0,(y1-y0)*4/3);
   /* mappa: rosso = geco, verde = da portare al bianco pieno */
   const D=dist(m,w,h),In=dist(m.map(v=>1-v),w,h),mc=cnv(w,h),mx=mc.getContext('2d'),md=mx.createImageData(w,h),cl=v=>v<0?0:v>1?1:v,sl=hard?.17:.3;
-  for(let i=0;i<N;i++){const x=i%w,y=(i/w)|0,g=m[i]?cl(.5+In[i]*sl):cl(.5-D[i]*sl),b=Math.min(x,y,w-1-x,h-1-y)/(w*.05);md.data[i*4]=g*255;md.data[i*4+1]=(dk?cl((7-D[i])/3):Math.max(cl((D[i]/size-.05)/.16),cl(1-b))*(1-g))*255;if(Dr){const z=cl(1-(Dr[i]-1)/3)*(1-g);md.data[i*4+1]=dk?md.data[i*4+1]*(1-z):Math.max(md.data[i*4+1],z*255)}md.data[i*4+2]=dk?cl((In[i]-4)/5)*255:0;md.data[i*4+3]=255}
+  for(let i=0;i<N;i++){const x=i%w,y=(i/w)|0,g=m[i]?cl(.5+In[i]*sl):cl(.5-D[i]*sl),b=Math.min(x,y,w-1-x,h-1-y)/(w*.05);md.data[i*4]=g*255;md.data[i*4+1]=(dk?cl((7-D[i])/3):Math.max(cl((D[i]/size-.05)/.16),cl(1-b))*(1-g))*255;if(Dr){const z=cl(1-(Dr[i]-1)/3)*(1-g);if(dk)md.data[i*4+1]*=1-z}md.data[i*4+2]=dk?cl((In[i]-4)/5)*255:0;md.data[i*4+3]=255}
   if(!dk){ /* fondo ricostruito dall'ombra morbida: spariscono polvere, peli e grana */
     const pass=(A,sg)=>{const o=new Float32Array(N),t=new Float32Array(N),q=3;for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=9*sg;for(let j=Math.max(0,x-q);j<=Math.min(w-1,x+q);j++){const e=A[y*w+j];if(sg>0?e<v:e>v)v=e}t[y*w+x]=v}for(let y=0;y<h;y++)for(let x=0;x<w;x++){let v=9*sg;for(let j=Math.max(0,y-q);j<=Math.min(h-1,y+q);j++){const e=t[j*w+x];if(sg>0?e<v:e>v)v=e}o[y*w+x]=v}return o};
-    const l=new Float32Array(N);for(let i=0;i<N;i++)l[i]=D[i]<1.5||A0.junk[i]===2?-1:(d[i*4]/BG[i*3]+d[i*4+1]/BG[i*3+1]+d[i*4+2]/BG[i*3+2])/3;
+    const l=new Float32Array(N);for(let i=0;i<N;i++)l[i]=D[i]<1.5||A0.junk[i]===2||(Dr&&Dr[i]<3)?-1:(d[i*4]/BG[i*3]+d[i*4+1]/BG[i*3+1]+d[i*4+2]/BG[i*3+2])/3;
+    const hole=Dr?l.map((v,i)=>Dr[i]<3?1:0):null;
     let o=pass(l,-1);for(let i=0;i<N;i++)if(o[i]<0)o[i]=8;o=pass(o,1);
+    if(hole){const u=fill(o.map((v,i)=>hole[i]||v>2||D[i]<9?-1:v),w,h);o=o.map((v,i)=>hole[i]?u[i]:v)}
     for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;let a=0,n=0;for(let j=-2;j<=2;j++)for(let u=-2;u<=2;u++){const X=x+u,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;const e=o[Y*w+X];if(e<2){a+=e;n++}}
-      const g=md.data[i*4]/255,f=md.data[i*4+1]/255,v=n?a/n:1;let e=Math.min(1,1-Math.max(0,.965-v)*.8);e+=(1-e)*f;md.data[i*4+2]=e*255;md.data[i*4+1]=Math.max(f>.02?f:0,cl((D[i]-3)/4)*(1-g))*255}}
+      const g=md.data[i*4]/255,z=Dr?cl(1-(Dr[i]-1)/3)*(1-g):0,f=md.data[i*4+1]/255,v=n?a/n:1;let e=Math.min(1,1-Math.max(0,.965-v)*.8);e+=(1-e)*f;md.data[i*4+2]=e*255;md.data[i*4+1]=Math.max(f>.02?f:0,z,cl((D[i]-3)/4)*(1-g))*255}}
   mx.putImageData(md,0,0);
   const tL=x0<=2,tR=x1>=w-3,tT=y0<=2,tB=y1>=h-3;let side=wide/k*(cut?1.1:1.18);if(tL&&tR)side=W;else if((tL||tR)&&wide/k<=W)side=Math.min(side,W);else if(tT&&tB)side=Math.max(side,Math.min(W,H*4/3));
   const S=Math.round(Math.min(side,max)/4)*4,V=S*3/4,z=S/side,ox=tL?0:tR?W-side:(x0+x1)/2/k-side/2,vh=side*3/4,oy=tT&&tB?(H-vh)/2:tB?H-vh:tT?0:(y0+y1)/2/k-vh/2;
@@ -284,13 +292,14 @@ const render=(A0,dk,max=2048)=>{const{im,W,H,k,w,h,N,d,C,BG,boxed,av,ref,hard,ed
       if(q[i+2]>250){cnt++;if(src[i]>250&&src[i+1]>250&&src[i+2]>250)hot++}
       for(let c=0;c<3;c++){const f=t>.02?Math.max(0,(R[c]-(1-t)*.9)/t):0;R[c]=curve[Math.min(2048,f*G3[c]/S3[c]*ex*1024|0)]}if(nat&&t>.004)natural(R);const yy=R[0]*.3+R[1]*.59+R[2]*.11;for(let c=0;c<3;c++)o[i+c]=255*t*(yy+(R[c]-yy)*sat);ad[i+3]=t*255}}
     ac.putImageData(ai,0,0);cutm=am}
-  else{const r=new Float64Array(3),a3=new Float64Array(3);for(let y=0;y<V;y++){for(let x=0;x<S;x++){const i=(y*S+x)*4,g=q[i]/255,f=q[i+1]/255;if(f>.995){o[i]=o[i+1]=o[i+2]=q[i+2];continue}
+  else{const r=new Float64Array(3),a3=new Float64Array(3);for(let y=0;y<V;y++){for(let x=0;x<S;x++){const i=(y*S+x)*4,g=q[i]/255,f=q[i+1]/255;if(f>.995){o[i]=q[i+2]*TN[0];o[i+1]=q[i+2]*TN[1];o[i+2]=q[i+2]*TN[2];continue}
     at(x,y);
     for(let c=0;c<3;c++){let e=0;if(g>.5&&x&&y&&x<S-1&&y<V-1)e=.35*(src[i+c]*4-src[i+c-4]-src[i+c+4]-src[i+c-S*4]-src[i+c+S*4])/4;r[c]=(src[i+c]+e)/G3[c]}
     if(g>.9){cnt++;if(src[i]>250&&src[i+1]>250&&src[i+2]>250)hot++}
     const gr=(r[0]+r[1]+r[2])/3;
     for(let c=0;c<3;c++)a3[c]=curve[Math.max(0,Math.min(2048,r[c]*G3[c]/S3[c]*ex*1024|0))];if(nat&&g>.004)natural(a3);const yy=a3[0]*.3+a3[1]*.59+a3[2]*.11;
-    for(let c=0;c<3;c++){const a=Math.max(0,Math.min(1,yy+(a3[c]-yy)*sat));let n=gr+(r[c]-gr)*.35;n=1-Math.max(0,.965-n)*.8;n=Math.min(1,n);n+=(q[i+2]/255-n)*f;o[i+c]=255*(a*g+n*(1-g))}}}}
+    const wh=TN[0]+TN[1]+TN[2]<2.999?cl((Math.min(a3[0],a3[1],a3[2])-.72)/.2):0;
+    for(let c=0;c<3;c++){const a=Math.max(0,Math.min(1,yy+(a3[c]-yy)*sat))*(1-wh+wh*TN[c]);let n=gr+(r[c]-gr)*.35;n=1-Math.max(0,.965-n)*.8;n=Math.min(1,n);n+=(q[i+2]/255-n)*f;o[i+c]=255*(a*g+n*TN[c]*(1-g))}}}}
   oc.putImageData(od,0,0);
   const am=cnv(w,h),ax=am.getContext('2d'),ad=ax.createImageData(w,h);for(let i=0;i<N;i++)ad.data[i*4+3]=md.data[i*4];ax.putImageData(ad,0,0);
   const n=A0.warn?[A0.warn]:[];if(cut)n.push('L\'animale esce dall\'inquadratura: se lo vuoi intero, allontanati un po\'.');
@@ -421,12 +430,13 @@ addEventListener('resize',()=>{if($('edlg').open)eFit()});
 const setSrc=v=>{source=v;ls('fg-src',v)};
 const boxReady=(async()=>{for(const k of['honor-tel','honor-app','iphone-tel','iphone-app','box'])try{const b=await op('kv','readonly',s=>s.get(k==='box'?k:'box-'+k));if(b?.d){const q=k==='box'?'honor-app':k;boxes[q]??=b}}catch{}
   boxOn=ls('fg-box')!=='0';boxUi()})();
-const boxUi=()=>{const b=boxes[slot(shot)];$('boxT').hidden=!b;$('boxT').textContent=`Box tarata: ${boxOn?'sì':'no'}`;$('boxT').setAttribute('aria-pressed',boxOn);$('boxN').textContent=b?'Rifai la taratura':'Tara la box vuota'};
+const boxUi=()=>{const b=boxes[slot(shot)];$('boxT').hidden=$('toneR').hidden=!b;$('tB').setAttribute('aria-pressed',tone==='box');$('tP').setAttribute('aria-pressed',tone==='puro');$('boxT').textContent=`Box tarata: ${boxOn?'sì':'no'}`;$('boxT').setAttribute('aria-pressed',boxOn);$('boxN').textContent=b?'Rifai la taratura':'Tara la box vuota'};
 const phUi=()=>{for(const[i,v]of[['pH',phone==='honor'],['pI',phone==='iphone'],['sT',shot==='tel'],['sA',shot==='app']])$(i).setAttribute('aria-pressed',v);$('aN').checked=nat;
   $('pNote').textContent=(phone==='honor'?'Colori corretti per l\'Honor.':'Colori dell\'iPhone lasciati come sono.')+(shot==='tel'?' “Scatta foto” apre la fotocamera del telefono.':' “Scatta foto” apre la fotocamera con cerchio e timer.');boxUi()};
 const again3=()=>{phUi();if(orig&&white&&!busy){cur=cur?{edit:cur.edit}:null;return develop()}};
 for(const[i,v]of[['pH','honor'],['pI','iphone']])$(i).onclick=()=>{if(phone===v)return;phone=v;ls('fg-phone',v);nat=natOf();again3()};
 for(const[i,v]of[['sT','tel'],['sA','app']])$(i).onclick=()=>{shot=v;ls('fg-shot',v);phUi()};
+for(const[i,v]of[['tB','box'],['tP','puro']])$(i).onclick=()=>{if(tone===v)return;tone=v;ls('fg-tone',v);boxUi();redo()};
 const reBox=()=>{ls('fg-box',boxOn?'1':'0');boxUi();if(orig&&white&&!busy){cur=cur?{edit:cur.edit}:null;return develop()}};
 const setBox=async(blob,c)=>{try{const m=await createImageBitmap(blob),k=Math.min(1,480/Math.max(m.width,m.height)),w=Math.round(m.width*k),h=Math.round(m.height*k),d=px(m,w,h);m.close();
     const o=new Float32Array(w*h*3),l=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++)for(let c=0;c<3;c++){let a=0,n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=x+i,Y=y+j;if(X<0||Y<0||X>=w||Y>=h)continue;a+=d[(Y*w+X)*4+c];n++}o[(y*w+x)*3+c]=Math.max(4,a/n);if(c===1)l.push(a/n)}
