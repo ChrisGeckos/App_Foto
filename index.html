@@ -43,6 +43,8 @@ h1{font-size:30px;padding:12px 16px 10px}
 .adj{display:grid;gap:4px;width:min(230px,100%);padding:10px 12px;font-size:14px;border-radius:14px;background:#0a361cf2;border:1px solid #4d8462;line-height:1.3}.adj[hidden]{display:none}.adj input{width:100%;height:30px;margin:0;display:block;accent-color:var(--act)}.adj button{min-height:36px}
 .opt h2{grid-column:1/-1;font-size:16px;margin:6px 0 0;color:var(--act)}.opt h2:first-child{margin-top:0}.opt span{display:block;margin-bottom:3px}.opt .two button{font-size:13px}#toneR{grid-column:1/-1}#toneR[hidden]{display:none}#boxN,#boxT{background:var(--pan)!important}#app #boxT[aria-pressed=true]{background:#f2f8ee!important}#boxT[hidden]{display:none}#boxT[hidden]+#boxN{grid-column:1/-1}
 .calib .guide{display:none}
+#share{flex-direction:column;gap:0;font-size:13px;line-height:1.1}#share[hidden]{display:none}
+@media(orientation:portrait){#app .file{flex-wrap:wrap}#app .cod{flex:1 1 calc(100% - 100px)}#app .file .main{flex:1;width:auto}}
 .tick{display:flex;gap:10px;align-items:center;min-height:40px;font-weight:700}.tick input{width:22px;height:22px;accent-color:var(--act)}
 .bar{flex:1;background:var(--bg);color:var(--ink);padding:14px 16px 24px;display:flex;flex-direction:column;gap:10px}
 .info{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:15px;line-height:1.35}#msg{flex:1 1 200px}#fname{font-weight:700;overflow-wrap:anywhere}#nonum{min-height:36px;padding:4px 10px;font-size:14px}
@@ -57,7 +59,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 .shoot{grid-template:minmax(48px,1fr) 44px/1fr 1fr;max-height:240px}.shoot>:first-child{grid-column:1/-1}.shoot>div{display:grid}.shoot .btn,.shoot button{min-height:44px}.shoot .big{font-size:20px}
 .bar{grid-area:2/1;padding:6px 12px max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));gap:4px}
 .info{font-size:14px;min-height:22px}#nonum{min-height:30px}
-.file{align-items:center}.file label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pre{flex-basis:104px}.file input[type=text]{min-height:46px;padding-block:6px}.file .main{width:84px;height:46px}}
+.file{align-items:center}.file label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.pre{flex-basis:104px}.file input[type=text]{min-height:46px;padding-block:6px}.file .main{width:78px;height:46px}#share svg{width:22px;height:22px}}
 </style>
 <div id="app">
 <h1>Foto gechi</h1>
@@ -96,7 +98,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <label class="tick" for="date"><input type="checkbox" id="date">Data nel nome</label>
 <p>Con la foto originale il logo va sempre in basso.</p>
 <p id="wake"></p>
-<p id="ver">V. 31/12/26 18:40</p>
+<p id="ver">V. 01/01/27 09:21</p>
 </div></div>
 <div class="side">
 <div class="sel"><div class="mode" role="group" aria-label="Stile della foto"><button type="button" id="mW" aria-pressed="true" title="Sfondo bianco">Bianco</button><button type="button" id="mN" aria-pressed="false" title="Sfondo nero">Nero</button><button type="button" id="mO" aria-pressed="false">Originale</button></div>
@@ -110,7 +112,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 </div>
 <div class="bar">
 <div class="info"><p id="msg" role="status" aria-live="polite">Scatta una foto per iniziare.</p><span id="fname" hidden></span><button id="nonum" type="button" hidden>Togli il numero</button></div>
-<div class="file"><div class="pre"><label for="pre">Prefisso</label><input id="pre" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="26cf"></div><div class="cod"><label for="code">Nome del geco</label><input id="code" type="text" list="codes" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Scrivi il nome" maxlength="80"></div><button class="main" id="save" disabled aria-label="Salva foto" title="Salva foto"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12.5L20 7.5V20H4zM8 4v5h7V4M7.5 20v-6.5h9V20"/></svg></button><button id="share" hidden>Condividi</button></div><datalist id="codes"></datalist>
+<div class="file"><div class="pre"><label for="pre">Prefisso</label><input id="pre" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="26cf"></div><div class="cod"><label for="code">Nome del geco</label><input id="code" type="text" list="codes" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Scrivi il nome" maxlength="80"></div><button class="main" id="save" disabled aria-label="Salva foto" title="Salva foto"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h12.5L20 7.5V20H4zM8 4v5h7V4M7.5 20v-6.5h9V20"/></svg></button><button class="main" id="share" hidden aria-label="Carica su Drive" title="Carica su Drive"><svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500"/><path d="M12 20.500v-8M8.800 15.300L12 12l3.200 3.300"/></svg><span>Drive</span></button></div><datalist id="codes"></datalist>
 </div></div>
 <style>
 #pdlg{width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border-radius:0;background:#062212;color:#f2f8ee}
@@ -318,7 +320,8 @@ let used=[];try{const u=JSON.parse(ls('fg-names')||'[]');if(Array.isArray(u))use
 const unique=base=>{const has=n=>used.some(x=>x.toLowerCase()===n.toLowerCase());let n=base,i=2;while(!plain&&has(n))n=`${base}_${pad(i++)}`;return n};
 const typed=()=>$('code').value.trim()?clean($('pre').value.trim()+$('code').value.trim()):'';
 const baseNow=()=>{const c=typed();return c&&$('date').checked?`${c}_${today()}`:c};
-const nameNow=()=>{const c=baseNow();return c&&unique(c)};
+let last=null;
+const nameNow=()=>{const c=baseNow();return c&&(last&&last.b===photo&&last.c===c?last.n:unique(c))};
 const refresh=()=>{$('fix').hidden=!photo;const can=!!(white&&base);$('edB').hidden=$('adB').hidden=!can;if(!photo||!can)$('adj').hidden=true;$('zoB').hidden=!$('adj').hidden;$('stage').classList.toggle('open',!$('adj').hidden);$('aZ').hidden=$('adj').hidden;if($('adj').hidden)$('adB').setAttribute('aria-expanded',false);const n=nameNow();$('fname').textContent=n;$('fname').hidden=!n||n===$('pre').value.trim()+$('code').value.trim();$('save').disabled=$('share').disabled=busy||work||!photo||!n;
   $('nonum').hidden=!n||n===baseNow();$('share').hidden=inFrame||IOS||!navigator.canShare||!photo;$('prev').hidden=!photo;$('camT').textContent=photo?'Rifai la foto':'Scatta foto'};
 const paint=()=>{if(pUrl)URL.revokeObjectURL(pUrl);photo=done||orig;pUrl=photo?URL.createObjectURL(photo):'';if(photo)$('prev').src=pUrl;refresh()};
@@ -453,18 +456,20 @@ const toPhone=async(b,filename)=>{
   if(inFrame){if(!dl)await Promise.race([ready,new Promise(r=>setTimeout(r,8000))]);if(!dl)throw Error('off');await dl.save({filename,data:b});return}
   if(IOS&&navigator.canShare){const f=new File([b],filename,{type:b.type||'image/jpeg'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),6e4)};
-const why=e=>e.message==='off'?'Qui il salvataggio non è disponibile. Apri la pagina dal tuo account e riprova.':'Foto non salvata sul telefono. Riprova e conferma il salvataggio.';
+const why=e=>e.txt?e.txt:e.message==='off'?'Qui il salvataggio non è disponibile. Apri la pagina dal tuo account e riprova.':'Foto non salvata sul telefono. Riprova e conferma il salvataggio.';
 
 const codes=()=>$('codes').replaceChildren(...[...new Set(used.map(x=>{const q=$('pre').value.trim();return q&&x.startsWith(q)?x.slice(q.length):x}).map(x=>x.replace(/(_\d{4}-\d\d-\d\d)?(_\d\d)?$/,'')))].slice(-200).map(c=>{const o=document.createElement('option');o.value=c;return o}));
-const store=async send=>{if(busy||work||!photo)return;const b=photo,n=nameNow();if(!n)return;const f=`${n}.${ext(b)}`;busy=true;refresh();say('Salvataggio…');
-  try{await send(b,f);used=[...used.filter(x=>x!==n),n].slice(-3000);ls('fg-names',JSON.stringify(used));codes();plain=false;
-    if(queue.length){await setPhoto(queue.shift());say(`${f} salvata. ${left()}${note?' '+note:''}`)}
-    else{op('kv','readwrite',s=>s.delete('bozza')).catch(()=>{});say(`${f} salvata. Fai la prossima foto, oppure cambia sfondo o logo e salva un'altra versione.`)}}
-  catch(e){say(e.name==='AbortError'?'Salvataggio annullato.':why(e))}
+const store=async send=>{if(busy||work||!photo)return;const b=photo,n=nameNow();if(!n)return;const f=`${n}.${ext(b)}`;busy=true;refresh();say(send===toShare?'Scegli Drive…':'Salvataggio…');
+  try{await send(b,f);last={b,c:baseNow(),n};used=[...used.filter(x=>x!==n),n].slice(-3000);ls('fg-names',JSON.stringify(used));codes();plain=false;
+    if(queue.length){await setPhoto(queue.shift());say(`${f} ${send===toShare?'inviata':'salvata'}. ${left()}${note?' '+note:''}`)}
+    else{op('kv','readwrite',s=>s.delete('bozza')).catch(()=>{});say(`${f} ${send===toShare?'inviata':'salvata'}. Fai la prossima foto, oppure cambia sfondo o logo e salva un'altra versione.`)}}
+  catch(e){say(e.name==='AbortError'?send===toShare?'Invio annullato.':'Salvataggio annullato.':why(e))}
   busy=false;refresh()};
 $('nonum').onclick=()=>{plain=true;refresh()};
 $('save').onclick=()=>store(toPhone);
-$('share').onclick=()=>store((b,f)=>navigator.share({files:[new File([b],f,{type:b.type||'image/jpeg'})]}));
+/* apre il menu del telefono: da li' Drive mostra la sua schermata di caricamento, col nome gia' scritto */
+const toShare=async(b,f)=>{const file=new File([b],f,{type:b.type||'image/jpeg'});if(!navigator.canShare({files:[file]}))throw Object.assign(Error('share'),{txt:'Questo browser non permette l\'invio a Drive. Usa il dischetto.'});await navigator.share({files:[file]})};
+$('share').onclick=()=>store(toShare);
 const left=()=>queue.length?`Controlla il nome della prossima (altre in attesa: ${queue.length}).`:"Controlla il nome dell'ultima foto.";
 const hint=bad=>say((bad?bad+' ':'')+(note?note+' ':'')+($('code').value.trim()?(queue.length?left():'Controlla il nome e salva.'):'Ora scrivi il nome del geco.'));
 const style=(w,d)=>{if(busy||(white===w&&dark===d))return;white=w;dark=d;ls('fg-mode',w?(d?'nero':'bianco'):'orig');wmUi();develop()};
