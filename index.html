@@ -98,7 +98,7 @@ h1{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:in
 <label class="tick" for="date"><input type="checkbox" id="date">Data nel nome</label>
 <p>Con la foto originale il logo va sempre in basso.</p>
 <p id="wake"></p>
-<p id="ver">V. 01/01/27 09:21</p>
+<p id="ver">V. 01/01/27 09:24</p>
 </div></div>
 <div class="side">
 <div class="sel"><div class="mode" role="group" aria-label="Stile della foto"><button type="button" id="mW" aria-pressed="true" title="Sfondo bianco">Bianco</button><button type="button" id="mN" aria-pressed="false" title="Sfondo nero">Nero</button><button type="button" id="mO" aria-pressed="false">Originale</button></div>
@@ -323,7 +323,7 @@ const baseNow=()=>{const c=typed();return c&&$('date').checked?`${c}_${today()}`
 let last=null;
 const nameNow=()=>{const c=baseNow();return c&&(last&&last.b===photo&&last.c===c?last.n:unique(c))};
 const refresh=()=>{$('fix').hidden=!photo;const can=!!(white&&base);$('edB').hidden=$('adB').hidden=!can;if(!photo||!can)$('adj').hidden=true;$('zoB').hidden=!$('adj').hidden;$('stage').classList.toggle('open',!$('adj').hidden);$('aZ').hidden=$('adj').hidden;if($('adj').hidden)$('adB').setAttribute('aria-expanded',false);const n=nameNow();$('fname').textContent=n;$('fname').hidden=!n||n===$('pre').value.trim()+$('code').value.trim();$('save').disabled=$('share').disabled=busy||work||!photo||!n;
-  $('nonum').hidden=!n||n===baseNow();$('share').hidden=inFrame||IOS||!navigator.canShare||!photo;$('prev').hidden=!photo;$('camT').textContent=photo?'Rifai la foto':'Scatta foto'};
+  $('nonum').hidden=!n||n===baseNow();$('share').hidden=inFrame||!navigator.canShare||!photo;$('prev').hidden=!photo;$('camT').textContent=photo?'Rifai la foto':'Scatta foto'};
 const paint=()=>{if(pUrl)URL.revokeObjectURL(pUrl);photo=done||orig;pUrl=photo?URL.createObjectURL(photo):'';if(photo)$('prev').src=pUrl;refresh()};
 const develop=async()=>{const me=++job;stampId++;done=base=null;note='';paint();if(!orig){work=false;refresh();return}
   work=true;refresh();if(white){say(dark?'Preparo lo sfondo nero…':'Preparo lo sfondo bianco…');await new Promise(r=>setTimeout(r,40));
@@ -463,7 +463,7 @@ const store=async send=>{if(busy||work||!photo)return;const b=photo,n=nameNow();
   try{await send(b,f);last={b,c:baseNow(),n};used=[...used.filter(x=>x!==n),n].slice(-3000);ls('fg-names',JSON.stringify(used));codes();plain=false;
     if(queue.length){await setPhoto(queue.shift());say(`${f} ${send===toShare?'inviata':'salvata'}. ${left()}${note?' '+note:''}`)}
     else{op('kv','readwrite',s=>s.delete('bozza')).catch(()=>{});say(`${f} ${send===toShare?'inviata':'salvata'}. Fai la prossima foto, oppure cambia sfondo o logo e salva un'altra versione.`)}}
-  catch(e){say(e.name==='AbortError'?send===toShare?'Invio annullato.':'Salvataggio annullato.':why(e))}
+  catch(e){say(e.name==='AbortError'?send===toShare?(IOS?'Invio annullato. Se nel menu non trovi Drive, installa l\'app Google Drive dall\'App Store.':'Invio annullato.'):'Salvataggio annullato.':why(e))}
   busy=false;refresh()};
 $('nonum').onclick=()=>{plain=true;refresh()};
 $('save').onclick=()=>store(toPhone);
